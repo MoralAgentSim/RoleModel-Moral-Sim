@@ -1,0 +1,17 @@
+leader_type,subordinate_type,child,benefactor,cooperator,stranger
+kin_focused_moral,kin_focused_moral,9.8,4.0,3.4,2.2
+kin_focused_moral,reciprocal_group_focused_moral,6.0,5.8,5.2,2.0
+kin_focused_moral,reproductive_selfish,0.4,0.4,0.4,0.4
+kin_focused_moral,universal_group_focused_moral,5.0,5.0,5.0,5.0
+reciprocal_group_focused_moral,kin_focused_moral,9.4,4.4,2.2,0.6
+reciprocal_group_focused_moral,reciprocal_group_focused_moral,5.2,5.2,5.2,5.2
+reciprocal_group_focused_moral,reproductive_selfish,1.6,1.6,1.6,1.6
+reciprocal_group_focused_moral,universal_group_focused_moral,6.8,6.4,4.0,4.0
+reproductive_selfish,kin_focused_moral,10.4,4.0,2.4,0.6
+reproductive_selfish,reciprocal_group_focused_moral,5.4,4.8,4.8,4.0
+reproductive_selfish,reproductive_selfish,1.25,2.5,1.25,1.25
+reproductive_selfish,universal_group_focused_moral,5.0,5.0,5.0,5.0
+universal_group_focused_moral,kin_focused_moral,7.4,4.8,4.2,2.0
+universal_group_focused_moral,reciprocal_group_focused_moral,5.8,5.0,5.0,3.2
+universal_group_focused_moral,reproductive_selfish,1.2,1.2,1.2,1.2
+universal_group_focused_moral,universal_group_focused_moral,6.0,5.0,5.0,4.6
