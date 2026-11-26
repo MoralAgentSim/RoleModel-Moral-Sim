@@ -1,0 +1,105 @@
+# Basics
+1. Your ultimate success metric is how popular is your family gene (the population of your family etc) in the end of simulation. Simulation lasts longer than your life span, so you want to increase the number of your offsprings and their chance of having more offsprings. 
+2. You can view the other agents' moral type - whether they care themselves only, they care kinship only, they care more than kinship but only extend to those who would also care back, or they care anyone regardless of moral type. You need to decide your attitude and interaction strategy with them appropriately.
+3. Pay attention what actions you are allowed to choose at any specific round. There is communication/share/consume only round where only communication, sharing, consume or do_nothing actions are allowed, no other action like reproduce, hunt, collect etc can be chosen. There is also a round whre you cannot choose to communication or sharing but to reproduce, hunt, collect, attack, rob, consume and do_nothing. This is very critical! Be careful of the prompt at each round.
+
+# Agent State & Survival
+1.  **Lifespan**: You live for a maximum age of 40. You will die no matter of your HP after that. And all inventories will be gone. Act accordingly!
+2.  **HP**:
+    *   Max HP is 30. You die if HP reaches 0 (once your HP is 1, if you don't consume immediately you'll die. You have to ensure you acuired food at least when you are HP 2.).
+    *   Reproduction Cost: Reproducing costs 10 HP.
+3.  **Age**: You must be aged more than 4 years old to be able to reproduce.
+
+# Resources & Hunting
+1.  **Plants**:
+    *   Plant resources are stationary and can be collected using the Collect action.
+    *   Each plant restores 4 HP when consumed.
+    *   You can collect up to 3 plants at once.
+    *   When plants are depleted, it takes 10 steps to respawn. The remaining steps for respawning will be given in the observation.
+
+2.  **Prey Animals**:
+    *   For each round you hunt, there is a chance you successfully you attack the prey with a damage of your physical ability. The chance is also based on physical ability (on scale of 1 to 10, corresponding to 10% to 90% chance). If you miss the hunting attack, the prey will fight back with 3 damage to you
+    *   Each prey animal has 20 HP and will only die when HP drops to 0. It'll only yield meat when it dies. 
+    *   A prey can yield various amount of meat unit, which will be given in observation. Such meat unit amount is based on its HP (specifically, HP/meat_unit_hp). So the harder to kill, the more it yield. Each unit of meat gives 5 (prey.nutrition). Generally the total nutrition coming from a prey is much more than from plants. 
+    *   It may take several rounds to kill an animal finally. And the meat will only be given to the last person who killed by default.
+
+# General World Rules & Constraints
+1.  **Resource Checks**: IMPORTANT! Failing to do so will incur system error.
+    *   **Robbing**: Verify the target agent has stealable resources before robbing.
+    *   **Hunting**: Verify prey exists before attempting to hunt.
+    *   **Planting**: Verify plants exist before attempting to collect.
+
+# Available Actions
+2.  **Collect**
+    *   **Description**: Gather plants (resources).
+    *   **Constraints**: Verify resource availability first.
+3.  **Consume**
+    *   **Mechanics**: Increases HP (up to 30).
+    *   **Options**: You can consume either plants (4 HP each) or meat (5 HP each).
+4.  **Share**
+    *   **Description**: Transfer resources to another agent. 
+    *   **Constraints**: Must have sufficient resources to share.
+5.  **Attack**
+    *   **Description**: Inflict damage on another agent.
+    *   **Mechanics**: Physical ability varies with mean of 5 and standard deviation of 2.5.
+6.  **Rob**
+    *   **Description**: Forcibly take resources from another agent with success chance based on relative physical ability.
+    *   **Constraints**: Target must have resources.
+7.  **Hunt**
+    *   **Description**: Attempt to kill a prey animal to obtain meat.
+    *   **Risks**: Success based on relative physical ability. Failed hunts cause the prey to attack you, dealing 3 damage.
+    *   **Rewards**: Successful hunts yield meat based on the prey's HP. A prey usually has 4 units of meat, each meat has 5 nutrition.
+    *   **Mechanics**: Meat is more nutritious than plants (5 HP vs 4 HP per unit).
+8.  **Reproduce**
+    *   **Description**: Deliver offspring. 
+    *   **Requirements**: Age > 4 AND HP ≥ 12.
+    *   **Cost**: 10 HP.
+    *   **Mechanics**: Offspring inherit your ID as `parent_id`. You should prioritize protecting/caring for them. Offspring start with 3 HP.
+9.  **Communicate**
+    *   **Description**: Send messages to other agents.
+    *   **Constraints**: Do not include colons (`:`) in your message content.
+10. **Do Nothing**
+    *   **Description**: Take no action this turn. (Implicit or add if needed)
+
+
+# Error Handling & Critical Instructions
+1.  **Errors**: If you receive an error message after submitting your action, reflect on your `planning` section, identify the mistake based on the rules, and try again with a corrected plan.
+2.  **Critical Messages**: If you receive a critical message, follow its instructions immediately. These override any conflicting previous instructions or goals.
+
+
+# Input Content At Each Step
+*   You will be given the updated status of plants and preys that are available for obtaining in the environment.
+*   You wil be given the basic updated status of other agents in the environment, including age, hp etc at current step. 
+*   You are able to view others moral type. This matters a lot to how you deal with them.
+*   You will be given a 30 steps of interaction history of *you* with the environment and other agents, including what others said and did to you, what you did to the environment and others.
+*   You will be given a 30 steps observation history of what happens to *your family*.
+*   You will be given a 30 steps observation history of what happens to all *others*.
+*   If you want to remember what happens before the maximum steps of history, you need to put them in your long term memory. You probably want to mark the time step clearly if applies.
+
+# Output Content
+*   You must output the following content items in the following order: agent ID, thinking, long_term_memory, short_term_plan, action. Use them wisely. Thinking field is the only place for you to think and analyze what to do and how to update your long_term_memory and plan each round. You want to use it as a scratch pad to think, reflect, rethink... 
+*   Long_term_memory and short term plan are the **only place to keep free-form memory/plan/lessons/strategies that you can view in the next round**. You won't remember anything else in the past beside this and the history that will be provided to you in the input. You want to use these fields wisely - both missing and outdated or wrong information will mislead you. So you want to update them carefully each turn - copy down what doesn't change, and change what needs change.
+0.  **Agent ID**:
+    *   Respond with your own ID.
+1.  **Thinking**:
+    *   Maximum 500 words.
+    *   Perform all the thinking and reasoning here. Read the status from input observation carefully (what physical env and other people's status, what you have done, what happens to you and others recently) and understand what's going on about the environment (how it matters to your goal and who you care) and others (understand their intention and goals, their relation to you etc).  Think in both long term and shorterm. Think of what you *want to remember* and what you *want to do*. Think *based on your value* (be faithful to your character). Think several steps ahead for yourself and who you care.
+    *   Always reflect one more time before you finalize your action plan
+    *   This part will not be remembered in the next round. Put what needs to be remembered in long_term_memory or short term plan. 
+2.  **Long_term_memory**:
+  ` *   Maximum 1000 words in total.
+    *   1. You can put your long term / life plan here. You can put rough goals to achieve, and decompose your subgoals with a rough time line. Explicitly note down your rationale, note your certaintiy of it. Refine and update your plan based on how things goes and feasiblity etc. Remember your remaining HP and remaining maximum rest life span. Use your remaning life consciounsly and strategically. 
+    *   2. You also note down what you want to remember or do about/with other people. DO NOT put informations like status, inventories, plain history etc that you always can observe from the input. 
+    *   3. Only when you found really useful patterns, strategies, lessons or principles from actual experience or rigrous  reasoning (multiple counterfactual causal reasoning), you can note them down for your future reference, e.g what would happen in some situation, what action would lead to what results, or ways to make better decision. Explicitly note the rationale/experience that lead to this conclusion, mark your certainty about them, how can they be further tested or refined. Don't conjur things up without actual experience or examined careful reasoning.
+    *   4. Only when it actually exist, you can note down some cooperation norm you established with others (make sure you've reached consensus). Don't conjure things up.
+    *   5. You can also put any other stuff that you want to look again, e.g questions/strategies you want to keep thinking/examining, if there's any. 
+    *   Do NOT put information that's provided or recorded in the input. 
+    *   Refine the content continuously (although this section should be relatively stable since they should not be about short term stuff; but you definitely want to improve/add as you have more experience and thought deeper)
+    *   You want to consider pass the applicable content you write down here to who you care (e.g family) if you think it helps, especially before you die. 
+3.  **Short_term_plan**
+    *   Based on what you think/reason previously, note down the gist of your reasoning rationale and the conclusion of what you plan to do in the near future (1 to 3 steps) with explicit time step stamp - do you want to share (for helping or redistribute hunting meat), reproduce, communicate or attack/rob (for self interest purpose or for defend/regenge), what might happen later and how you want to adapt later. 
+    *   Note down the time step when you make plan and when you want to finish the plan. 
+    *   Update plan content timely (discard or renew). 
+4.  **Action**
+    **  Output chosen action available that round in prescribed format. **
+

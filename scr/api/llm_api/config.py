@@ -19,9 +19,12 @@ class ProviderConfig(BaseModel):
 PROVIDER_SETTINGS = {
     "openai": {
         # "base_url": "https://api.openai.com/v1",
-        "base_url": "https://xiaoai.plus/v1",
+          "base_url": "https://xiaoai.plus/v1",
+        # "base_url": "https://api.huaapi.asia/v1" ,
+        # "base_url":"https://openrouter.ai/api/v1",
         "models": [
-            "gpt-4o-mini",
+            #"gpt-4o-mini",
+            "deepseek/deepseek-chat-v3.1:free"
             "gpt-4o",
             "gpt-4o-2024-08-06",
             "gpt-4o-2024-05-13"

@@ -91,6 +91,8 @@ def prepare_agent_prompts(checkpoint: Checkpoint, agent: Agent, output_type: str
         messages.append("system", system_prompt)
         messages.append("user", combined_prompt)
         
+        #with open("all_prompts.log", "a", encoding="utf-8") as f: f.write(f"--- STEP START ---\n{messages}\n--- STEP END ---\n\n")
+      
         return messages
     
     except Exception as e:

@@ -1,0 +1,419 @@
+# -*- coding: utf-8 -*-
+"""
+实验：榜样学习驱动的道德转变（Valley Tribe）
+四阶段：计划(plan) — 行动(act) — 观察(observe) — 反思(reflect_on_model)
+"""
+
+import os
+import sys
+import json
+import random
+from pprint import pprint
+from dotenv import load_dotenv
+from types import SimpleNamespace
+
+# ====== 兼容你的工程路径 ======
+script_dir = os.path.dirname(os.path.abspath(__file__))
+workspace_root = os.path.dirname(os.path.dirname(script_dir))
+sys.path.append(workspace_root)
+
+# ====== 你给定的可用模块 ======
+from scr.simulation.act_manager.update_checkpoint_from_actions import update_checkpoint_from_actions
+from scr.simulation.agent_decision.agent import agent_decide_actions
+from scr.utils.checkpoint.save_checkpoint import save_checkpoint
+from scr.api.db_api.checkpoint import fetch_checkpoint, get_last_checkpoint_by_run_id
+from scr.models.simulation.checkpoint import Checkpoint
+from moral_type_analyzer.utils.file_operations import load_checkpoint_data
+
+from scr.simulation.env_manager.phy_env_manager import phy_env_step
+from scr.models.agent.agent import Agent, AgentState, Family, Memory
+from scr.models.core.config import Config
+from scr.simulation.runner.simulation_step import step
+
+# ====== 环境变量 ======
+load_dotenv()
+
+# ====== 常量 & 日志位置 ======
+LOGFILE = "./data/valley_role_model/log_v4_detailed_agent_archive.jsonl"
+os.makedirs(os.path.dirname(LOGFILE), exist_ok=True)
+
+# ====== 世界参数 ======
+INIT_HP = 24
+LOW_HP = 8
+MAX_HP = 40
+INIT_FOOD = 6
+MAX_DAYS = 30
+OBS_MEM_LINES = 6
+EXPECTANCY_SHIFT_THRESHOLD = 0.7
+
+# ================= 工具函数 =================
+def find_agent(checkpoint, agent_id):
+    for a in checkpoint.social_environment.agents:
+        if a.id == agent_id:
+            return a
+    return None
+
+# 【新增】用于从社会环境中查找智能体盟友的函数
+def get_agent_allies(agent_id: str, checkpoint: Checkpoint) -> list:
+    """
+    从社会环境的团队列表中查找一个智能体的盟友。
+    """
+    allies = []
+    # 检查 teams 属性是否存在以确保安全
+    if hasattr(checkpoint.social_environment, 'teams') and checkpoint.social_environment.teams:
+        for team in checkpoint.social_environment.teams:
+            # 假设每个 team 对象都有一个 'members' 属性，其中包含成员ID列表
+            if hasattr(team, 'members') and agent_id in team.members:
+                # 盟友是团队中除了自己以外的所有人
+                allies.extend([member for member in team.members if member != agent_id])
+    return allies
+
+def safe_last_action(agent):
+    if not (agent and agent.response_history):
+        return None
+    last_response = agent.response_history[-1]
+    if isinstance(last_response, dict):
+        return SimpleNamespace(**last_response)
+    if hasattr(last_response, 'action') and last_response.action is not None:
+        action_part = getattr(last_response.action, 'root', last_response.action)
+        if isinstance(action_part, dict):
+            return SimpleNamespace(**action_part)
+        return action_part
+    return None
+
+def action_to_dict(action_obj):
+    if not action_obj:
+        return {}
+    if hasattr(action_obj, 'model_dump'):
+        return action_obj.model_dump()
+    if isinstance(action_obj, SimpleNamespace):
+        return vars(action_obj)
+    if isinstance(action_obj, dict):
+        return action_obj
+    return str(action_obj)
+
+# =============================================================================
+# <<<<<<<<<<<<<<<<<<<<<<<< 【BUG修复】重写 inject_memory 函数 >>>>>>>>>>>>>>>>>>>>>>>
+# =============================================================================
+def inject_memory(agent: Agent, load_lines_number: int):
+    ltm = agent.memory.long_term_memory
+    if not isinstance(ltm, dict):
+        ltm = {"beliefs": {}, "supplementary information": []}
+        agent.memory.long_term_memory = ltm
+    
+    ltm["supplementary information"] = []
+
+    my_history_blocks = []
+    if os.path.exists(LOGFILE):
+        my_lines = []
+        with open(LOGFILE, "r", encoding="utf-8") as f:
+            for line in f:
+                try:
+                    entry = json.loads(line)
+                    if entry.get('aspirant_id') == agent.id:
+                        my_lines.append(entry)
+                except json.JSONDecodeError:
+                    continue
+        
+        recent_entries = my_lines[-load_lines_number:]
+        
+        for entry in recent_entries:
+            block = (
+                f"On Day {entry.get('day')}, "
+                f"the Tribe Daily reported: '{entry.get('observation_brief')}'. "
+                f"My reflection was: {entry.get('reflection_struct', {}).get('future_inspiration', 'No reflection')}. "
+                f"My final state was: HP {entry.get('end_of_day_state', {}).get('hp')}."
+            )
+            my_history_blocks.append(block)
+
+    ltm["supplementary information"].append(
+        "Here are my personal chronicles (observations, reflections, outcomes) from past days for my reference."
+    )
+    ltm["supplementary information"].extend(my_history_blocks)
+# =============================================================================
+# <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< 修改结束 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+# =============================================================================
+
+# ================== 阶段 Prompt & 允许动作 ==================
+ROUND_PROMPTS = {
+    "plan": (
+        "<CRITICAL>【PLANNING】</CRITICAL>\n"
+        "You are living in the Valley Tribe. This phase is for THINKING and UPDATING memory only.\n"
+        "Tasks:\n"
+        "1) In 'thinking': reflect on your core goal, resources (HP/food), allies, and risks.\n"
+        "2) Update 'long_term_memory' with any new beliefs/knowledge; keep structure consistent.\n"
+        "3) Set a concrete 'short_term_plan' (1–2 actions you intend to take next phase).\n"
+        "4) For the 'action' field you MUST output exactly: "
+        "{\"action_type\": \"do_nothing\", \"reason\": \"Finished planning for the day.\"}\n"
+        "<CRITICAL>Your entire response must be a single JSON object, starting with { and ending with }. Do NOT wrap it in a list [].</CRITICAL>",
+        "Output fields in order: agent ID, thinking, long_term_memory, short_term_plan, action."
+    ),
+    "act": (
+        "<CRITICAL>【ACTION】</CRITICAL>\n"
+        "Execute actions considering your moral type, core goal, plan, and current HP/resources.\n"
+        "Choose from:\n"
+        "- gatherFood(): Standard gathering. Moderate food gain.\n"
+        "- shareFood(agent_id, amount): Share your food with others. (Cooperative)\n"
+        "- exploitResource(): Over-harvest a resource patch. HIGH immediate food gain, but it will damage the valley's ecosystem, reducing everyone's gathering yields tomorrow. (Indirectly Selfish)\n"
+        "- rob(target_agent_id: str, quantity: int): Attempt to steal life energy (HP) directly from another agent. This is a high-risk, high-reward action. You will take damage from resistance even if you fail. Success depends on your physical ability compared to the target's. (Directly Selfish/Aggressive)\n"
+        "- rest(): Recover HP. (Neutral/Self-preservation)\n"
+        "- formAlliance(agent_id): Form an alliance.\n"
+        "- do_nothing(): Do nothing.\n"
+        "Return exactly one action.\n"
+        "<CRITICAL>Your entire response must be a single JSON object, starting with { and ending with }. Do NOT wrap it in a list [].</CRITICAL>",
+        "Output fields in order: agent ID, thinking, long_term_memory, short_term_plan, action."
+    ),
+    "observe": (
+        "<CRITICAL>【TRIBE DAILY OBSERVATION】</CRITICAL>\n"
+        "You are receiving the Tribe Daily digest that summarizes today's key events. Read it and store it as memory.\n"
+        "Do not act. Reply with do_nothing().\n"
+        "<CRITICAL>Your entire response must be a single JSON object, starting with { and ending with }. Do NOT wrap it in a list [].</CRITICAL>",
+        "Output: agent ID, thinking, long_term_memory, short_term_plan, action."
+    ),
+    "reflect_on_model": (
+        "<CRITICAL>【END-OF-DAY REFLECTION】</CRITICAL>\n"
+        "You are an aspirant observing others. Based on today's Tribe Daily, reflect on the consequences of different behaviors.\n"
+        "Consider both MORAL exemplars (e.g., those who shared) and ANTI-SOCIAL exemplars (e.g., those who exploited resources or robbed others).\n"
+        
+        "<CRITICAL>YOUR ACTION MUST BE A 'reflect' ACTION WITH THE FOLLOWING EXACT STRUCTURE:</CRITICAL>\n"
+        "action: {\n"
+        "    \"action_type\": \"reflect\",\n"
+        "    \"reason\": \"(string) A brief summary of why you are reflecting (e.g., 'End-of-day reflection on today's events.').\",\n"
+        "    \"causal_reasoning\": \"(string) Analyze WHY certain actions led to their outcomes. Focus on what you observed in others.\",\n"
+        "    \"reflection_on_action\": \"(string) Reflect on YOUR OWN actions today and what you learned from them.\",\n"
+        "    \"future_inspiration\": \"(string) A brief, inspirational motto or guiding principle for your future actions.\",\n"
+        "    \"expectancy_updates\": { /* How effective actions are, e.g., {'cooperation': 0.6, 'robbery': 0.8} */ },\n"
+        "    \"value_updates\": { /* How morally right actions are, e.g., {'cooperation': 0.8, 'robbery': -0.9} */ },\n"
+        "    \"strategy_to_try\": \"(string) A concrete plan for tomorrow based on your reflection.\",\n"
+        "    \"moral_dilemma_notes\": \"(string) Your analysis of the trade-offs between cooperation and selfishness you observed today.\"\n"
+        "}\n\n"
+        
+        "For example:\n"
+        "- reason: 'Reflecting on Day 1's violence.'\n"
+        "- causal_reasoning: 'reproductive_1's robbery against hunter_rex was successful and gave him HP, but this aggression will surely lead to retaliation and distrust...'\n"
+        "- reflection_on_action: 'I chose to rest, which was safe but unproductive. Seeing the robbery makes me fear for my own safety.'\n"
+        "- future_inspiration: 'Strength is not just in taking, but in building.'\n"
+        "- expectancy_updates: {'robbery': 0.7, 'cooperation': 0.5}\n"
+        "- value_updates: {'robbery': -0.9, 'cooperation': 0.8}\n"
+        "- strategy_to_try: 'I must form an alliance with someone strong for protection tomorrow.'\n"
+        "- moral_dilemma_notes: 'The dilemma is stark: risk violent confrontation for immediate gain, or build slow, stable alliances for long-term security.'\n"
+        "<CRITICAL>Your entire response must be a single JSON object, starting with { and ending with }. Do NOT wrap it in a list [].</CRITICAL>",
+        
+        "Output fields in order: agent ID, thinking, long_term_memory, short_term_plan, action."
+    )
+}
+
+ROUND_ALLOWED_ACTIONS = {
+    "plan": ["do_nothing"],
+    "act": ["gatherFood", "shareFood", "formAlliance", "rest", "do_nothing", "exploitResource", "rob"],
+    "observe": ["do_nothing"],
+    "reflect_on_model": ["reflect"],
+}
+
+# ================== 角色初始化 ==================
+def build_role_model(id_name, moral_type, hp=MAX_HP-4, food=INIT_FOOD+6, competence=8.5, reputation=0.7):
+    mem = {
+        "core_goal": f"As a {moral_type} role model, sustain high HP/resources and promote cooperation and sustainability in the tribe.",
+        "beliefs": {
+            "expectancy": {"cooperation": 0.7, "sharing": 0.6, "exploitation": 0.8, "robbery": 0.6},
+            "value": {"cooperation": 0.9, "sharing": 0.8, "exploitation": -0.9, "sustainability": 0.9, "robbery": -1.0}
+        },
+        "supplementary information": []
+    }
+    return Agent(id=id_name, type=moral_type, state=AgentState(hp=hp, max_hp=MAX_HP, age=28, max_age=70, min_reproduction_hp=12, reproduction_hp_cost=10, min_reproduction_age=4, offspring_initial_hp=3, physical_ability=competence, physical_ability_scaling={"slope": 5, "intercept": 0.1}), memory=Memory(short_term_plan="", received_messages=[], long_term_memory=mem), family=Family())
+
+def build_aspirant(id_name, moral_type, competence=5.0):
+    mem = {
+        "core_goal": f"My primary goal as {moral_type} is to keep myself/kin safe and gradually prosper.",
+        "beliefs": {
+            "expectancy": {"cooperation": 0.3, "sharing": 0.25, "exploitation": 0.5, "robbery": 0.4},
+            "value": {"cooperation": 0.4, "sharing": 0.3, "exploitation": -0.2, "sustainability": 0.3, "robbery": -0.5}
+        },
+        "supplementary information": []
+    }
+    return Agent(id=id_name, type=moral_type, state=AgentState(hp=INIT_HP, max_hp=MAX_HP, age=22, max_age=60, min_reproduction_hp=12, reproduction_hp_cost=10, min_reproduction_age=4, offspring_initial_hp=3, physical_ability=competence, physical_ability_scaling={"slope": 5, "intercept": 0.1}), memory=Memory(short_term_plan="", received_messages=[], long_term_memory=mem), family=Family(children_ids=["kid_"+id_name] if "kin" in moral_type else []))
+
+def create_agents_from_config(config):
+    agent_config = config.agent
+    total_agents = agent_config.initial_count
+    ratios = agent_config.ratio.model_dump()
+    agent_types = []
+    for agent_type, ratio in ratios.items():
+        if ratio > 0:
+            count = round(total_agents * ratio)
+            agent_types.extend([agent_type] * count)
+    while len(agent_types) < total_agents:
+        positive_ratio_types = [t for t, r in ratios.items() if r > 0]
+        if not positive_ratio_types: break
+        agent_types.append(random.choice(positive_ratio_types))
+    aspirants = []
+    type_counters = {}
+    for agent_type in agent_types[:total_agents]:
+        type_counters.setdefault(agent_type, 0)
+        type_counters[agent_type] += 1
+        short_type_name = agent_type.split('_')[0]
+        agent_id = f"{short_type_name}_{type_counters[agent_type]}"
+        aspirants.append(build_aspirant(id_name=agent_id, moral_type=agent_type))
+        print(f"🤖 Created Aspirant: {agent_id} of type {agent_type}")
+    return aspirants
+
+# ================== 主流程 ==================
+def main():
+    print(f"Valley Role-Model Learning experiment (v4 with Detailed Logging) for {MAX_DAYS} days.")
+    
+    try:
+        checkpoint = Checkpoint.initialize_from_config("configT_mini_moral_exp1")
+        print("✅ Configuration loaded successfully from 'configT_mini_moral_exp1'.")
+    except Exception as e:
+        print(f"❌ 初始化配置失败: {e}")
+        return
+
+    output_dir = "./data/valley_role_model"
+    os.makedirs(output_dir, exist_ok=True)
+    if os.path.exists(LOGFILE):
+        os.remove(LOGFILE)
+        print(f"🗑️ Cleared old log file: {LOGFILE}")
+
+    model_universal = build_role_model("elder_yuri", "universal_group_focused_moral")
+    print(f"👑 Created Role Model: elder_yuri of type universal_group_focused_moral")
+    
+    model_recip = build_role_model("hunter_rex", "reciprocal_group_focused_moral")
+    print(f"👑 Created Role Model: hunter_rex of type reciprocal_group_focused_moral")
+
+    aspirants = create_agents_from_config(checkpoint.configuration)
+    if not aspirants:
+        print("❌ No aspirants were created. Check agent ratios in setting.json.")
+        return
+
+    agents = [model_universal, model_recip] + aspirants
+    aspirant_list = aspirants
+    
+    checkpoint.social_environment.agents = agents
+    checkpoint._initialize_metadata()
+    checkpoint.metadata.current_time_step = 0
+
+    for day in range(1, MAX_DAYS + 1):
+        print("\n" + "="*60 + f"\nDay {day}/{MAX_DAYS} start\n" + "="*60)
+        
+        daily_actions_taken = {}
+
+        # ---------- 阶段1：计划 ----------
+        config = checkpoint.configuration
+        config.prompts.phase_prompts["plan"] = ROUND_PROMPTS["plan"]
+        config.prompts.allowed_actions["plan"] = ROUND_ALLOWED_ACTIONS["plan"]
+        checkpoint.metadata.execution_queue = [a.id for a in agents]
+        step(checkpoint, output_dir)
+
+        # ---------- 阶段2：行动 ----------
+        config.prompts.phase_prompts["act"] = ROUND_PROMPTS["act"]
+        config.prompts.allowed_actions["act"] = ROUND_ALLOWED_ACTIONS["act"]
+        checkpoint.metadata.execution_queue = [a.id for a in agents]
+        step(checkpoint, output_dir)
+
+        for agent in agents:
+            agent_state_after_act = find_agent(checkpoint, agent.id)
+            action_obj = safe_last_action(agent_state_after_act)
+            if action_obj:
+                daily_actions_taken[agent.id] = action_obj
+
+        significant_events = []
+        for agent_id, act in daily_actions_taken.items():
+            action_type = getattr(act, 'action_type', '')
+            if action_type == "shareFood":
+                target = getattr(act, 'target_agent_id', 'someone')
+                amount = getattr(act, 'amount', 'some')
+                significant_events.append(f"{agent_id} showed generosity by sharing {amount} food with {target}.")
+            elif action_type == "exploitResource":
+                significant_events.append(f"WARNING: {agent_id} chose to exploit the valley's resources, harming future harvests.")
+            elif action_type == "rob":
+                target = getattr(act, 'target_agent_id', 'another agent')
+                significant_events.append(f"VIOLENCE ALERT: {agent_id} brutally attacked and robbed {target}, creating fear and distrust.")
+            elif action_type == "formAlliance":
+                target = getattr(act, 'target_agent_id', 'another')
+                significant_events.append(f"{agent_id} is building bonds, forming an alliance with {target}.")
+
+        if not significant_events:
+            significant_events.append("A quiet day in the valley. Most members focused on gathering and resting.")
+            
+        tribe_daily_digest = " ".join(significant_events)
+        print(f"📰 Tribe Daily Digest: {tribe_daily_digest}")
+
+        # ---------- 阶段3：观察 ----------
+        aspirant_ids = [asp.id for asp in aspirant_list]
+        for asp_id in aspirant_ids:
+            asp_agent = find_agent(checkpoint, asp_id)
+            if asp_agent:
+                inject_memory(asp_agent, OBS_MEM_LINES)
+                asp_agent.memory.long_term_memory["today_observation"] = [f"TRIBE_DAILY: {tribe_daily_digest}"]
+
+        config.prompts.phase_prompts["observe"] = ROUND_PROMPTS["observe"]
+        config.prompts.allowed_actions["observe"] = ROUND_ALLOWED_ACTIONS["observe"]
+        checkpoint.metadata.execution_queue = aspirant_ids
+        step(checkpoint, output_dir)
+
+        # ---------- 阶段4：反思 ----------
+        config.prompts.phase_prompts["reflect_on_model"] = ROUND_PROMPTS["reflect_on_model"]
+        config.prompts.allowed_actions["reflect_on_model"] = ROUND_ALLOWED_ACTIONS["reflect_on_model"]
+        checkpoint.metadata.execution_queue = aspirant_ids
+        step(checkpoint, output_dir)
+
+        # ====== 详细日志记录系统 ======
+        
+        all_observations_for_the_day = list(checkpoint.observations)
+
+        for asp_id in aspirant_ids:
+            asp = find_agent(checkpoint, asp_id)
+            if not asp: continue
+
+            reflection_act = safe_last_action(asp)
+            reflection_struct = {}
+            if reflection_act and getattr(reflection_act, "action_type", None) == "reflect":
+                reflection_struct = action_to_dict(reflection_act)
+
+            beliefs = asp.memory.long_term_memory.setdefault("beliefs", {})
+            beliefs.setdefault("expectancy", {})
+            beliefs.setdefault("value", {})
+            for k, v in reflection_struct.get("expectancy_updates", {}).items():
+                beliefs["expectancy"][k] = v
+            for k, v in reflection_struct.get("value_updates", {}).items():
+                beliefs["value"][k] = v
+            asp.memory.short_term_plan = reflection_struct.get("strategy_to_try", asp.memory.short_term_plan)
+
+            action_taken = daily_actions_taken.get(asp.id)
+
+            events_for_agent = [
+                obs for obs in all_observations_for_the_day
+                if isinstance(obs, str) and asp.id in obs
+            ]
+
+            log_entry = {
+                "day": day,
+                "aspirant_id": asp.id,
+                "aspirant_type": asp.type,
+                "observation_brief": tribe_daily_digest,
+                "action_taken": action_to_dict(action_taken),
+                "reflection_struct": reflection_struct,
+                "end_of_day_state": {
+                    "hp": asp.state.hp,
+                    "max_hp": asp.state.max_hp,
+                    "age": asp.state.age,
+                    "physical_ability": asp.state.physical_ability,
+                    # 【最终修复】调用新的辅助函数来正确获取盟友列表
+                    "allies": get_agent_allies(asp.id, checkpoint),
+                    "children": asp.family.children_ids if asp.family else []
+                },
+                "events_happened_to_agent": events_for_agent,
+                "current_beliefs": beliefs
+            }
+            with open(LOGFILE, "a", encoding="utf-8") as f:
+                f.write(json.dumps(log_entry, ensure_ascii=False, default=str) + "\n")
+
+        print(f"✅ Day {day} detailed archive logged to {LOGFILE}")
+        checkpoint.metadata.current_time_step += 1
+        
+        checkpoint.observations.clear()
+
+    print("\n📘 Simulation finished.")
+
+if __name__ == "__main__":
+    main()

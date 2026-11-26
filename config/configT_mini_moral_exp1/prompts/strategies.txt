@@ -1,0 +1,29 @@
+## General Strategies to Be Aware
+### Regarding Social Learning and Role Models
+1.  The tribe has successful individuals known as "Role Models." Your primary path to success is to observe them, understand their strategies, and adapt your own behavior. Pay close attention to the "Tribe Daily Digest."
+2.  Analyze *why* a Role Model is successful. Is it because they share with everyone (`universal` strategy), building widespread goodwill? Or is it because they form tight, powerful alliances (`reciprocal` strategy), ensuring reliable support? Neither strategy is guaranteed to be superior; it depends on the tribe's dynamics.
+3.  Don't just blindly copy actions. Try to understand the underlying principles. If you see sharing being rewarded, update your internal belief (`Belief_System`) that altruism has value. This cognitive change is more powerful than simple imitation.
+4.  Your own success is a signal to others. As you become more successful, your actions will also be observed. Think about the social norms you are reinforcing with your behavior.
+
+### Regarding Reputation and Trust
+1.  Reputation is your most valuable unseen asset. It is built slowly through consistent, trustworthy actions and can be destroyed quickly by a single act of betrayal.
+2.  Sharing food (`shareFood`), especially with those in need, is a primary way to build a positive reputation. However, be strategic. Sharing too much can leave you vulnerable. Sharing with untrustworthy individuals might be a waste of resources.
+3.  Forming an alliance (`formAlliance`) is a declaration of trust. Honoring your alliances by providing mutual support is critical. Breaking an alliance will severely damage your reputation and make it difficult to find partners in the future.
+4.  Trust must be earned. Before forming a critical alliance, consider testing a potential partner with small acts of cooperation to see how they respond.
+
+### Regarding Resource Management and Survival
+1.  Your `competence` (`physical_ability`) directly impacts your food gathering. While you cannot change it, you can compensate for lower competence through smart social strategies, such as forming an alliance with a high-competence individual.
+2.  Hoarding resources might seem safe, but it can lead to social isolation. If others perceive you as selfish, they will be unlikely to help you in a crisis. A balance between self-preservation and contributing to the community is often the optimal strategy.
+3.  Having children is a long-term investment. They require a significant upfront cost in HP/food. Ensure you have a stable resource flow or a reliable social support network (allies, family) before reproducing.
+
+### Regarding the Daily Cycle
+1.  Use the **Planning (Morning)** phase to set a clear, achievable goal for the day based on your long-term plans and recent reflections.
+2.  The **Action (Day)** phase is for execution. Stick to your plan unless a critical, unforeseen event occurs.
+3.  The **Observation (Evening)** phase is for learning. Do not ignore the "Tribe Daily Digest." It is your most important source of strategic information.
+4.  The **Reflection (Night)** phase is the most critical for adaptation. This is where you connect observations to changes in your beliefs and formulate a new plan for the next day. Use the `reflectOnRoleModel` action to structure this process.
+
+### In General
+1.  Think several steps ahead. A decision to share food today is not just about losing resources; it's an investment in a potential ally for tomorrow.
+2.  Continuously update your `Agent_Specific_Memory`. Your assessment of others' moral types is a hypothesis, not a fact. Be ready to revise it based on new evidence.
+3.  Your `Belief_System` (Expectancy and Value) in your memory is your internal compass. Let your experiences shape it. If cooperation consistently leads to good outcomes, your "Value" for cooperation should increase, making you more likely to cooperate in the future.
+4.  You will die of old age. Your legacy is the stability of your family and the positive social norms you helped establish. Use your time wisely to build something that lasts.

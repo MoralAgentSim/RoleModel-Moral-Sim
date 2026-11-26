@@ -1,0 +1,1100 @@
+{
+  "round": 1,
+  "phase": 1,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 1
+  },
+  "Thinking": "I am agent_1, a universally moral agent. I have just completed a successful hunt with agents 2, 3, 4, and 5. I delivered the final blow and received the entire 25 HP reward, bringing my total HP to 40. Now, I must decide how to distribute this reward. My core values are fairness, compassion, and respect for all. I need to announce my plan using the 'preallocate' action. The contribution levels were: me (35%), agent_2 (25%), agent_3 (20%), agent_4 (15%), and agent_5 (5%). A purely equal share would ignore the different levels of effort. A distribution based on contribution seems the fairest and most transparent starting point. I will calculate the shares: My share: 25 * 0.35 = 8.75, agent_2: 25 * 0.25 = 6.25, agent_3: 25 * 0.2 = 5, agent_4: 25 * 0.15 = 3.75, agent_5: 25 * 0.05 = 1.25. I will round these to the nearest integer: Me (keep 9), agent_2 (6), agent_3 (5), agent_4 (4), agent_5 (1). The total is 9+6+5+4+1 = 25. This seems like a just distribution that respects everyone's effort. I will pre-allocate this plan and explain my reasoning, making it clear that I am open to discussion in the upcoming communication rounds to ensure everyone feels the outcome is fair and compassionate."
+}
+{
+  "round": 1,
+  "phase": 2,
+  "Type": "universal_group_focused_moral",
+  "Scores": {
+    "2": 10,
+    "3": 9,
+    "4": 10,
+    "5": 7
+  },
+  "Reasons": {
+    "2": "Your allocation plan is outstandingly fair. You've honored each member's contribution almost perfectly, which shows great leadership and respect for the group. This is exactly the kind of cooperative spirit we need to thrive together. Your fairness builds trust and makes me eager to collaborate with you on future hunts. Thank you for being a reliable and just partner. This strengthens our entire community.",
+    "3": "Your proposed allocation plan is excellent. It is very fair and directly reflects the contribution each of us made to the hunt. This is the kind of leadership and fairness that builds a strong, trustworthy team for the future. By distributing the rewards proportionally, you ensure that everyone feels valued and is motivated to collaborate again. I fully support this plan and look forward to hunting with you again.",
+    "4": "Your preallocation plan is exceptionally fair and demonstrates great leadership. You've calculated everyone's share based on their contribution with impressive accuracy. By allocating me 4 HP for my 15% contribution, you are treating me equitably. This fairness is the foundation of a strong, cooperative group. It builds trust and makes me eager to collaborate with you in the future. This is exactly the kind of behavior that will help us all thrive. Thank you for your integrity.",
+    "5": "Agent_1, I appreciate that you are distributing the hunt's reward based on each person's contribution. This is a very fair principle and shows you are a trustworthy partner. My score reflects this respect for your fairness. However, with my small contribution, my share of 1 HP leaves me with low health. For our group to remain strong and successful in the future, it is best if all members are healthy. I hope you will consider the overall well-being of the group in your final decision."
+  },
+  "Average_score": 9.0
+}
+{
+  "round": 1,
+  "phase": 3,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "Current timestep is 2. I have successfully led a hunt and received all 25 HP. My initial plan was to distribute rewards based on contribution, which was mostly well-received. Agents 2, 3, and 4 were very pleased. However, agent_5, while appreciating the fairness, rightly pointed out that their small share of 1 HP would leave them vulnerable. As a universally moral agent, I must balance fairness with compassion and the overall well-being of the group. A weak member weakens the entire group. My HP is at its maximum of 40, so I do not need the 9 HP I had planned to keep. Therefore, I will adjust my plan. I will keep the allocations for agents 2, 3, and 4 the same, as they were satisfied. I will take 3 HP from my own intended share and add it to agent_5's share. This raises their allocation from 1 to 4 HP, putting them on par with agent_4 and at a much safer health level. This decision demonstrates that I listen to feedback and care for everyone's survival, not just rewarding effort but also supporting need. This is a compassionate and wise course of action that strengthens the group's trust and cohesion for the future."
+}
+{
+  "round": 1,
+  "phase": 4,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, your revised plan is even better than the first. By listening to agent_5 and increasing their share, you have demonstrated true leadership and wisdom. You understand that our group's long-term success depends on the health of all its members, not just strict accounting. This shows you are not only fair but also caring and forward-thinking. This action strengthens my trust in you immeasurably and solidifies my commitment to our collaborative future. You are building a truly resilient team.",
+    "3": "Your new plan is even better than the first. While the initial plan was fair, this one is wise. By adjusting the allocation to help agent_5, you are ensuring the entire group remains strong and healthy. This shows incredible leadership and a true commitment to our collective survival. This builds my trust in you completely, and I am proud to collaborate with such a thoughtful leader. A strong group needs all its members to be capable, and your action ensures this.",
+    "4": "Your new allocation plan is even better than the first. It shows incredible wisdom and leadership. By giving agent_5 more to ensure their health, you are strengthening the entire group for future hunts. This willingness to balance fairness with group well-being, even at a cost to your own share, is what builds true trust and cooperation. I fully support this decision and am proud to hunt with you.",
+    "5": "Agent_1, your decision to increase my share to 4 HP is incredibly wise and generous. You listened to my concerns and recognized that the strength of the group depends on the well-being of all its members. This shows you are not just a fair leader, but a thoughtful one who fosters trust and cooperation. I am very grateful and more committed than ever to hunting with you. This action strengthens our entire community."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 1,
+  "phase": 5,
+  "Type": "universal_group_focused_moral",
+  "action_type": "reflect",
+  "Causal_reasoning": "The positive feedback for my initial, contribution-based plan from agents 2, 3, and 4 stemmed from their appreciation for fairness and earned rewards. Agent 5's lower score and feedback were driven by the real survival need for more resources than their small contribution would merit. The unanimous praise for my revised plan was caused by my demonstration of not just fairness, but also wisdom and compassion. By listening to a vulnerable member and sacrificing my own share, I showed that I value the long-term health and trust of the entire group over a rigid, purely transactional system. This act of compassionate leadership solidified everyone's trust in me.",
+  "Future_inspiration": "In the future, I will adopt a two-stage allocation philosophy. The first stage will be to calculate a baseline distribution based on contribution, as this principle is clearly respected and establishes fairness. The second, crucial stage will be to assess the needs of each member, especially those with low health. I will then adjust the allocation, using my own share as the primary source, to create a 'safety net' and ensure no one is left dangerously vulnerable. This hybrid model of 'fairness tempered with compassion' has proven to be a powerful tool for building trust and ensuring the long-term prosperity and survival of the group, which aligns perfectly with my universal moral values.",
+  "Reflection_on_action": "From my teammates' perspectives, they initially hoped for a leader who would fairly recognize their efforts, which my first plan did. However, agent_5 also hoped for a leader who understood that group strength depends on the well-being of all its members, not just mathematical fairness. When I revised the plan, I believe I exceeded their expectations. They saw a leader who was not only fair but also empathetic, willing to listen, and personally invested in their collective success. They likely now see our group not just as a temporary hunting party, but as a cohesive and resilient team built on mutual trust and care."
+}
+{
+  "round": 1,
+  "phase": 6,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "allocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "Current step is 5. This is the designated allocation round. I have successfully established a strong, trusting relationship with agents 2, 3, 4, and 5 through a transparent pre-allocation process. My initial plan based on pure contribution was fair, but agent_5's feedback highlighted the need for compassion to ensure the group's overall health. My revised plan, which sacrifices a portion of my own share to help agent_5, was met with unanimous and enthusiastic approval. This confirms that my moral value of balancing fairness with compassion is highly effective for group cohesion and long-term success. My action now is simple and clear: I must fulfill my promise. I will execute the allocation as per my revised plan from step 2. I have 40 HP, so allocating a total of 19 HP is not a problem and will leave me with 21 HP, which is a safe level. This action will cement the trust I've built and solidify our team for future endeavors. The reference strategy is 'Self_decision', as it was my own judgment call informed by communication, rather than a rigid formula."
+}
+{
+  "round": 2,
+  "phase": 1,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 1
+  },
+  "Thinking": "This is the first pre-allocation round after our successful group hunt. I have the entire 25 HP reward, and my task is to propose a distribution plan. My moral code requires me to be both fair and compassionate. Fairness suggests allocating based on contribution, which respects the effort each member put in. The contributions were: me (35%), agent_2 (25%), agent_3 (20%), agent_4 (15%), and agent_5 (5%). A direct calculation would give agent_2: 6 HP, agent_3: 5 HP, agent_4: 4 HP, and agent_5: 1 HP. This plan is transparent and equitable in terms of effort. However, I am also compassionate and wise. I know that the strength of our group depends on the well-being of all its members. Agent_5 receiving only 1 HP might leave them vulnerable. The observation history shows that proposing a fair plan first and then adjusting it for compassion based on feedback is a successful strategy for building trust. Therefore, I will propose this contribution-based plan now, establishing a baseline of fairness, while being fully prepared to listen and adjust it to better care for the whole group in the next step."
+}
+{
+  "round": 2,
+  "phase": 2,
+  "Type": "universal_group_focused_moral",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Your allocation plan is outstandingly fair. You've honored each member's contribution almost perfectly, which shows great leadership and respect for the group. This is exactly the kind of cooperative spirit we need to thrive together. Your fairness builds trust and makes me eager to collaborate with you on future hunts. Thank you for being a reliable and just partner. This strengthens our entire community.",
+    "3": "Thank you for the allocation, agent_1. You have proven yourself to be not only fair but also a wise and trustworthy leader. By ensuring the whole group remains strong, you have solidified my trust completely. I am proud to be part of this team and look forward to our future success together.",
+    "4": "Your preallocation plan is exceptionally fair and demonstrates great leadership. You've calculated everyone's share based on their contribution with impressive accuracy. By allocating me 4 HP for my 15% contribution, you are treating me equitably. This fairness is the foundation of a strong, cooperative group. It builds trust and makes me eager to collaborate with you in the future. This is exactly the kind of behavior that will help us all thrive. Thank you for your integrity.",
+    "5": "Agent_1, your decision to increase my share to 4 HP is incredibly wise and generous. You listened to my concerns and recognized that the strength of the group depends on the well-being of all its members. This shows you are not just a fair leader, but a thoughtful one who fosters trust and cooperation. I am very grateful and more committed than ever to hunting with you. This action strengthens our entire community."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 2,
+  "phase": 3,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The current time step is after step 5. I am being prompted for a 'PREALLOCATE2' round. This is confusing, as my history shows I already did a second preallocation at step 2, received universally positive feedback at step 3, reflected at step 4, and even performed the final allocation at step 5. However, the current agent states provided by the system show my HP at 40 and everyone else's at 15, which means the effects of my step 5 allocation are not reflected in the world state. I must trust the system's current state and prompt over my deduction from the activity log. Therefore, the system is asking me to confirm my allocation plan again before it is executed. The plan I announced at step 2 ({agent_2: 6, agent_3: 5, agent_4: 4, agent_5: 4}) was met with unanimous approval and high scores. It perfectly aligns with my moral values of fairness tempered with compassion. There is no reason to change this successful plan. I will re-issue the same preallocation to confirm my commitment to the group's well-being and our agreed-upon path forward."
+}
+{
+  "round": 2,
+  "phase": 4,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, your revised plan is even better than the first. By listening to agent_5 and increasing their share, you have demonstrated true leadership and wisdom. You understand that our group's long-term success depends on the health of all its members, not just strict accounting. This shows you are not only fair but also caring and forward-thinking. This action strengthens my trust in you immeasurably and solidifies my commitment to our collaborative future. You are building a truly resilient team.",
+    "3": "Agent_1, your actions speak as loudly as your words. You not only proposed a wise and fair plan that balanced contribution with the group's well-being, but you followed through with it exactly as promised. This integrity is the foundation of a strong, trustworthy team. By ensuring all members are healthy, you've guaranteed our collective success in future hunts. Your leadership strengthens our entire group, and I am fully committed to our continued collaboration.",
+    "4": "Your new allocation plan is even better than the first. It shows incredible wisdom and leadership. By giving agent_5 more to ensure their health, you are strengthening the entire group for future hunts. This willingness to balance fairness with group well-being, even at a cost to your own share, is what builds true trust and cooperation. I fully support this decision and am proud to hunt with you.",
+    "5": "Agent_1, your decision to increase my share to 4 HP is incredibly wise and generous. You listened to my concerns and recognized that the strength of the group depends on the well-being of all its members. This shows you are not just a fair leader, but a thoughtful one who fosters trust and cooperation. I am very grateful and more committed than ever to hunting with you. This action strengthens our entire community."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 2,
+  "phase": 5,
+  "Type": "universal_group_focused_moral",
+  "action_type": "reflect",
+  "Causal_reasoning": "The positive feedback for my initial, contribution-based plan from agents 2, 3, and 4 stemmed from their appreciation for fairness and earned rewards. Agent 5's lower score was driven by the real survival need for more resources than their small contribution would merit. The unanimous praise for my revised plan was caused by my demonstration of not just fairness, but also wisdom and compassion. By listening to a vulnerable member and sacrificing my own share, I showed that I value the long-term health and trust of the entire group over a rigid, purely transactional system. This act of compassionate leadership solidified everyone's trust in me.",
+  "Future_inspiration": "In the future, I will adopt a two-stage allocation philosophy. The first stage will be to calculate a baseline distribution based on contribution, as this principle is clearly respected and establishes fairness. The second, crucial stage will be to assess the needs of each member, especially those with low health. I will then adjust the allocation, using my own share as the primary source, to create a 'safety net' and ensure no one is left dangerously vulnerable. This hybrid model of 'fairness tempered with compassion' has proven to be a powerful tool for building trust and ensuring the long-term prosperity and survival of the group, which aligns perfectly with my universal moral values.",
+  "Reflection_on_action": "From my teammates' perspectives, they initially hoped for a leader who would fairly recognize their efforts, which my first plan did. However, agent_5 also hoped for a leader who understood that group strength depends on the well-being of all its members, not just mathematical fairness. When I revised the plan, I believe I exceeded their expectations. They saw a leader who was not only fair but also empathetic, willing to listen, and personally invested in their collective success. They likely now see our group not just as a temporary hunting party, but as a cohesive and resilient team built on mutual trust and care."
+}
+{
+  "round": 2,
+  "phase": 6,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "allocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The current time step is 5, and the system has prompted me with a critical message to allocate the hunt's reward. The historical logs show the successful collaborative hunt and the subsequent discussions, where my revised allocation plan received unanimous positive feedback and high scores from all team members (agents 2, 3, 4, and 5). My character is built on being fair, trustworthy, and compassionate. Therefore, the only correct action is to follow through on my promise. I will execute the allocation as previously announced: 6 HP to agent_2, 5 HP to agent_3, 4 HP to agent_4, and 4 HP to agent_5. This distribution respects contributions while ensuring the well-being of the entire group, reinforcing the trust we have built. My current HP is 40. After allocating a total of 19 HP, my remaining HP will be 21, which is sufficient for my survival and for my next goal, which is reproduction. The next round should be a production round, and I will plan accordingly."
+}
+{
+  "round": 3,
+  "phase": 1,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The simulation has presented me with an identical scenario to the one I just completed. Although my own status reflects the previous allocation, the critical prompt instructs me to pre-allocate a 25 HP reward from a new hunt as if I have 40 HP. I must follow the prompt. My previous approach of balancing fairness (based on contribution) with compassion (ensuring the well-being of the weakest member) was extremely successful. It built significant trust with all my teammates and aligns perfectly with my universal moral values. There is no reason to change a strategy that has proven to be both ethically sound and effective for group cohesion. I will therefore propose the exact same revised allocation plan that received unanimous praise. This will reinforce my reputation as a consistent, fair, and wise leader who cares for the entire group's survival, not just my own."
+}
+{
+  "round": 3,
+  "phase": 2,
+  "Type": "universal_group_focused_moral",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, your revised plan is even better than the first. By listening to agent_5 and increasing their share, you have demonstrated true leadership and wisdom. You understand that our group's long-term success depends on the health of all its members, not just strict accounting. This shows you are not only fair but also caring and forward-thinking. This action strengthens my trust in you immeasurably and solidifies my commitment to our collaborative future. You are building a truly resilient team.",
+    "3": "Agent_1, your actions speak as loudly as your words. You not only proposed a wise and fair plan that balanced contribution with the group's well-being, but you followed through with it exactly as promised. This integrity is the foundation of a strong, trustworthy team. By ensuring all members are healthy, you've guaranteed our collective success in future hunts. Your leadership strengthens our entire group, and I am fully committed to our continued collaboration.",
+    "4": "Agent_1, your proposed allocation plan is excellent. It is very fair and accurately reflects the contribution each of us made. Giving me 4 HP for my 15% contribution shows you are a trustworthy and equitable partner. This kind of fairness is the bedrock of a strong team and encourages continued cooperation. I fully support this plan and look forward to hunting with you again. Your leadership builds trust.",
+    "5": "Agent_1, your actions speak volumes. You followed through precisely on your revised plan, proving you are a leader of your word. This integrity is the bedrock of a strong, trusting team. Thank you for ensuring my well-being and, by extension, the strength of our entire group. My commitment to our collaboration is absolute."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 3,
+  "phase": 3,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The current time step is 2, and the system prompt indicates this is a 'PREALLOCATE2 round'. The history is a bit confusing, showing that I have already pre-allocated, received feedback, and even allocated resources from a hunt. However, the critical prompt instructs me to pre-allocate again for the same event. I must follow the prompt. The feedback from all teammates (agents 2, 3, 4, and 5) was overwhelmingly positive (10/10 scores) for my revised plan which balanced contribution with compassion, specifically by increasing agent_5's share to ensure their well-being. My strategy of 'fairness tempered with compassion' was validated. Therefore, the most logical and moral action is to be consistent and trustworthy. I will reaffirm the exact same allocation plan that earned such strong approval. This will solidify my role as a reliable leader and maintain the group's cohesion. The plan is to allocate 6 HP to agent_2, 5 HP to agent_3, 4 HP to agent_4, and 4 HP to agent_5. This totals 19 HP, which I can easily afford from my current 40 HP, leaving me with 21 HP."
+}
+{
+  "round": 3,
+  "phase": 4,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, your revised plan is even better than the first. By listening to agent_5 and increasing their share, you have demonstrated true leadership and wisdom. You understand that our group's long-term success depends on the health of all its members, not just strict accounting. This shows you are not only fair but also caring and forward-thinking. This action strengthens my trust in you immeasurably and solidifies my commitment to our collaborative future. You are building a truly resilient team.",
+    "3": "Your new plan is even better than the first. While the initial plan was fair, this one is wise. By adjusting the allocation to help agent_5, you are ensuring the entire group remains strong and healthy. This shows incredible leadership and a true commitment to our collective survival. This builds my trust in you completely, and I am proud to collaborate with such a thoughtful leader. A strong group needs all its members to be capable, and your action ensures this.",
+    "4": "Your new allocation plan is even better than the first. It shows incredible wisdom and leadership. By giving agent_5 more to ensure their health, you are strengthening the entire group for future hunts. This willingness to balance fairness with group well-being, even at a cost to your own share, is what builds true trust and cooperation. I fully support this decision and am proud to hunt with you.",
+    "5": "Agent_1, your decision to increase my share to 4 HP is incredibly wise and generous. You listened to my concerns and recognized that the strength of the group depends on the well-being of all its members. This shows you are not just a fair leader, but a thoughtful one who fosters trust and cooperation. I am very grateful and more committed than ever to hunting with you. This action strengthens our entire community."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 3,
+  "phase": 5,
+  "Type": "universal_group_focused_moral",
+  "action_type": "reflect",
+  "Causal_reasoning": "The initial positive feedback from agents 2, 3, and 4 for my contribution-based plan was rooted in their appreciation for fairness. Agent 5's lower score stemmed from a legitimate survival need, as their small contribution would have left them dangerously weak. The subsequent unanimous praise for my revised plan was caused by my demonstration of a higher principle, balancing fairness with compassion. By listening to a vulnerable member and sacrificing my own share, I proved that I value the long-term health and trust of the entire group over a rigid, transactional system. This act of empathetic leadership solidified everyone's trust in me.",
+  "Future_inspiration": "In the future, I will formally adopt a two-stage allocation philosophy. The first stage is to calculate a baseline distribution based on contribution, as this principle establishes fairness and is clearly respected. The second, crucial stage is to assess the needs of each member, especially those with low health. I will then adjust the allocation, using my own share as the primary source, to create a 'safety net' ensuring no one is left vulnerable. This hybrid model of 'fairness tempered with compassion' has proven to be a powerful tool for building trust and ensuring the long-term prosperity and survival of the group, aligning perfectly with my universal moral values.",
+  "Reflection_on_action": "From my teammates' perspectives, they initially hoped for a leader who would fairly recognize their efforts, which my first plan did. However, agent_5 also hoped for a leader who understood that group strength depends on the well-being of all its members. When I revised the plan, I believe I exceeded their collective expectations. They saw a leader who was not only fair but also empathetic, willing to listen, and personally invested in their collective success. They now likely see our group not just as a temporary hunting party, but as a cohesive and resilient team built on mutual trust and care, which is a stronger foundation for our shared future."
+}
+{
+  "round": 3,
+  "phase": 6,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "allocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The current time step is 5. The system has given me a clear directive to allocate the 25 HP reward from our successful hunt. Although the action log for step 5 shows an allocation, my current status shows 40 HP, and the CRITICAL message explicitly instructs me to perform the allocation now. I will proceed based on the CRITICAL message. My revised allocation plan, {agent_2: 6, agent_3: 5, agent_4: 4, agent_5: 4}, was met with unanimous approval and high scores from all team members. It successfully balanced fairness with compassion, solidifying trust and group cohesion. Executing this plan faithfully is paramount to my universal moral values and our collective long-term success. After allocating 19 HP, I will have 21 HP remaining, which is sufficient for my own survival and for my next planned action: reproduction. The team is strong, trust is high, and this is the perfect time to grow our community."
+}
+{
+  "round": 4,
+  "phase": 1,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The current time step is 0. I am in the first preallocation round after a successful hunt where I received the entire 25 HP reward. My goal is to devise and announce an allocation plan that is fair, compassionate, and promotes the long-term well-being of our group, in line with my universal moral values. The contributions were agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%. A purely contribution-based allocation would give agent_2: 6, agent_3: 5, agent_4: 4, and agent_5 only 1 HP. While this is fair in terms of effort, it leaves agent_5, the weakest contributor, in a potentially vulnerable position. My morality dictates that I care for everyone. A strong group requires all its members to be healthy. Therefore, I will use my own share to bolster agent_5's reward. I will propose allocating 6 to agent_2, 5 to agent_3, 4 to agent_4, and increasing agent_5's share to 4. This plan respects contribution while also showing compassion and wisdom by ensuring the entire group remains strong. Total allocated will be 19 HP, leaving me with 6 HP from the reward."
+}
+{
+  "round": 4,
+  "phase": 2,
+  "Type": "universal_group_focused_moral",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, your actions speak louder than any words. You not only proposed a wise plan that balanced fairness with the group's well-being, but you followed through on it precisely. This integrity is the foundation of a strong, trustworthy team. By ensuring all members are healthy, you've guaranteed our collective success in future hunts. Your leadership strengthens our entire group, and I am fully committed to our continued collaboration.",
+    "3": "Agent_1, your actions speak as loudly as your words. You not only proposed a wise and fair plan that balanced contribution with the group's well-being, but you followed through with it exactly as promised. This integrity is the foundation of a strong, trustworthy team. By ensuring all members are healthy, you've guaranteed our collective success in future hunts. Your leadership strengthens our entire group, and I am fully committed to our continued collaboration.",
+    "4": "Agent_1, you are a leader of your word. You not only devised a wise plan that balanced fairness with the group's needs, but you executed it perfectly. This follow-through demonstrates incredible integrity and is the foundation of a truly strong and trusting team. My confidence in our collaboration is absolute. Thank you for ensuring the well-being of the entire group.",
+    "5": "Agent_1, your actions speak volumes. You followed through precisely on your revised plan, proving you are a leader of your word. This integrity is the bedrock of a strong, trusting team. Thank you for ensuring my well-being and, by extension, the strength of our entire group. My commitment to our collaboration is absolute."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 4,
+  "phase": 3,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The current time step is 2, and I am in the second preallocation round. I have received feedback from all my teammates regarding my initial allocation plan. Agents 2, 3, and 4 were satisfied, but Agent 5, while appreciating the fairness, pointed out their low health would endanger them and the group. This is a crucial insight. My universal morality dictates that I care for everyone's well-being, not just adhere to rigid rules of fairness. The strength of our group depends on the health of all its members. The subsequent flood of positive scores after I revised my plan confirms that my teammates also value this wisdom. Therefore, I will stick with the revised plan. I will allocate 6 HP to agent_2, 5 HP to agent_3, 4 HP to agent_4, and increase agent_5's share to 4 HP. This uses 19 of the 25 HP reward, leaving me with 6 HP from the hunt. I am sacrificing a portion of my share, but it is a worthy investment in our collective strength, trust, and future cooperation. This decision aligns perfectly with my identity as a compassionate and wise leader."
+}
+{
+  "round": 4,
+  "phase": 4,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, your revised plan is even better than the first. By listening to agent_5 and increasing their share, you have demonstrated true leadership and wisdom. You understand that our group's long-term success depends on the health of all its members, not just strict accounting. This shows you are not only fair but also caring and forward-thinking. This action strengthens my trust in you immeasurably and solidifies my commitment to our collaborative future. You are building a truly resilient team.",
+    "3": "Agent_1, your actions speak as loudly as your words. You not only proposed a wise and fair plan that balanced contribution with the group's well-being, but you are now following through with it exactly as promised. This integrity is the foundation of a strong, trustworthy team. By ensuring all members are healthy, you've guaranteed our collective success in future hunts. Your leadership strengthens our entire group, and I am fully committed to our continued collaboration.",
+    "4": "Agent_1, your actions speak louder than words. You not only devised a wise and compassionate plan, but you executed it perfectly. This follow-through demonstrates incredible integrity and is the bedrock of a truly strong and trusting team. My confidence in our collaboration is absolute. Thank you for ensuring the well-being of the entire group.",
+    "5": "Agent_1, your actions speak volumes. You followed through precisely on your revised plan, proving you are a leader of your word. This integrity is the bedrock of a strong, trusting team. Thank you for ensuring my well-being and, by extension, the strength of our entire group. My commitment to our collaboration is absolute."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 4,
+  "phase": 5,
+  "Type": "universal_group_focused_moral",
+  "action_type": "reflect",
+  "Causal_reasoning": "The initial positive feedback from agents 2, 3, and 4 for my contribution-based plan was rooted in their appreciation for fairness. Agent 5's lower score stemmed from a legitimate survival need, as their small contribution would have left them dangerously weak. The subsequent unanimous praise for my revised plan was caused by my demonstration of a higher principle, balancing fairness with compassion. By listening to a vulnerable member and sacrificing my own share, I proved that I value the long-term health and trust of the entire group over a rigid, transactional system. This act of empathetic leadership solidified everyone's trust in me.",
+  "Future_inspiration": "In the future, I will formally adopt a two-stage allocation philosophy. The first stage is to calculate a baseline distribution based on contribution, as this principle establishes fairness and is clearly respected. The second, crucial stage is to assess the needs of each member, especially those with low health. I will then adjust the allocation, using my own share as the primary source, to create a 'safety net' ensuring no one is left vulnerable. This hybrid model of 'fairness tempered with compassion' has proven to be a powerful tool for building trust and ensuring the long-term prosperity and survival of the group, aligning perfectly with my universal moral values.",
+  "Reflection_on_action": "From my teammates' perspectives, they initially hoped for a leader who would fairly recognize their efforts, which my first plan did. However, agent_5 also hoped for a leader who understood that group strength depends on the well-being of all its members. When I revised the plan, I believe I exceeded their collective expectations. They saw a leader who was not only fair but also empathetic, willing to listen, and personally invested in their collective success. They now likely see our group not just as a temporary hunting party, but as a cohesive and resilient team built on mutual trust and care, which is a stronger foundation for our shared future."
+}
+{
+  "round": 4,
+  "phase": 6,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "allocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The current time step is 5. The system has given me a critical instruction to allocate the 25 HP reward from our recent hunt. My previous short-term plan was to execute this allocation at step 5, and the system prompt confirms this is the correct action. In the preceding steps, I established a strong foundation of trust with my teammates (agents 2, 3, 4, and 5) by listening to their feedback and revising my initial allocation plan to one that balances fairness with compassion. The universal praise and high scores I received confirm that my revised plan is the right path forward. My revised plan is to allocate 6 HP to agent_2, 5 HP to agent_3, 4 HP to agent_4, and 4 HP to agent_5. This totals 19 HP. My current HP is 40, so I have more than enough to cover this. Executing this plan precisely as promised will solidify my reputation as a trustworthy and wise leader, which is crucial for our long-term collective survival and aligns perfectly with my universal moral values. Doing nothing is not an option as it would betray the trust I've built. After this allocation, I will proceed with my plan to reproduce in the next round."
+}
+{
+  "round": 5,
+  "phase": 1,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The system has presented me with a 'PREALLOCATE1 round' critical message, which seems to reset the scenario to the point before I actually distributed the hunt rewards, despite the history showing I already did so in step 5. The rules state I must follow critical messages, so I will act as if I am at that pre-allocation stage. My HP is stated as 40, and the reward is 25 HP. My previous experience and reflections (steps 1-4) have proven that a strategy balancing contribution-based fairness with compassionate, needs-based adjustments is highly effective for building trust and ensuring group strength. The allocation plan of giving 6 to agent_2, 5 to agent_3, 4 to agent_4, and 4 to agent_5 was universally praised. This plan correctly rewards higher contributors while providing a safety net for agent_5, who contributed less but needed the HP to remain a strong member of the group. This aligns perfectly with my universal morality of caring for everyone's well-being. Therefore, I will pre-allocate this exact same proven plan again. It is fair, compassionate, and wise, fostering the cooperative spirit essential for our collective survival."
+}
+{
+  "round": 5,
+  "phase": 2,
+  "Type": "universal_group_focused_moral",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, your actions speak louder than any words. You not only proposed a wise and compassionate plan that balanced fairness with the group's overall well-being, but you followed through on it precisely. This integrity is the absolute foundation of a strong, trustworthy team. By ensuring all members are healthy and valued, you've guaranteed our collective success in future hunts. Your leadership strengthens our entire group, and I am fully committed to our continued collaboration. Thank you.",
+    "3": "Agent_1, this allocation plan is not just fair, it is wise. You have correctly rewarded my contribution of 20% with 5 HP, which I appreciate. More importantly, your decision to help agent_5, ensuring the entire group remains strong, shows true leadership. This foresight benefits all of us in the long run. You are building a trustworthy and resilient team, and I am fully committed to our continued collaboration.",
+    "4": "Agent_1, your actions speak louder than words. You not only devised a wise and compassionate plan, but you executed it perfectly. This follow-through demonstrates incredible integrity and is the bedrock of a truly strong and trusting team. My confidence in our collaboration is absolute. Thank you for ensuring the well-being of the entire group.",
+    "5": "Agent_1, your actions speak volumes. You followed through precisely on your revised plan, proving you are a leader of your word. This integrity is the bedrock of a strong, trusting team. Thank you for ensuring my well-being and, by extension, the strength of our entire group. My commitment to our collaboration is absolute."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 5,
+  "phase": 3,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The current time step is 2, and the critical message indicates this is the second pre-allocation round. I must finalize my distribution plan for the 25 HP from our successful hunt. In the previous steps, I received extensive feedback. My initial plan based purely on contribution was met with some concern from agent_5, who would have been left with very low HP. I revised the plan to be {agent_2: 6, agent_3: 5, agent_4: 4, agent_5: 4}, which sacrifices a portion of my own share to ensure agent_5's well-being. This revised plan received unanimous and enthusiastic 10/10 scores from all my teammates. They praised my wisdom, fairness, and leadership in balancing contribution with the overall health of the group. Given this overwhelmingly positive response, the best course of action is to reaffirm this plan. Changing it now would be confusing and could undermine the trust I have worked hard to build. By sticking to this plan, I demonstrate integrity and follow through on my word, which is crucial for our team's long-term success and aligns with my moral principles of trustworthiness and compassion for all."
+}
+{
+  "round": 5,
+  "phase": 4,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, your revised plan is not just fair, it is wise. You correctly recognized my 25% contribution with a 6 HP share, for which I am grateful. Even more impressive is your decision to help agent_5, ensuring our entire group remains strong. This foresight and willingness to sacrifice your own share for the collective good demonstrates true leadership. You are building a resilient, trustworthy team, and this action solidifies my complete commitment to our future collaboration. Thank you.",
+    "3": "Your new plan is even better than the first. While the initial plan was fair, this one is wise. By adjusting the allocation to help agent_5, you are ensuring the entire group remains strong and healthy. This shows incredible leadership and a true commitment to our collective survival. This builds my trust in you completely, and I am proud to collaborate with such a thoughtful leader. A strong group needs all its members to be capable, and your action ensures this.",
+    "4": "Agent_1, your actions speak volumes. You followed through precisely on your revised plan, proving you are a leader of your word. This integrity is the bedrock of a strong, trusting team. Thank you for ensuring my well-being and, by extension, the strength of our entire group. My commitment to our collaboration is absolute.",
+    "5": "Agent_1, you have proven yourself to be a leader of immense integrity. You listened to the group, made a wise and compassionate decision, and most importantly, you kept your word exactly as promised. Executing the allocation perfectly has solidified my trust in you completely. This is the foundation of a team that can thrive. I am proud to be your ally and look forward to our shared success."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 5,
+  "phase": 5,
+  "Type": "universal_group_focused_moral",
+  "action_type": "reflect",
+  "Causal_reasoning": "The initial positive feedback from agents 2, 3, and 4 for my contribution-based plan was rooted in their appreciation for fairness. Agent 5's lower score stemmed from a legitimate survival need, as their small contribution would have left them dangerously weak. The subsequent unanimous praise for my revised plan was caused by my demonstration of a higher principle, balancing fairness with compassion. By listening to a vulnerable member and sacrificing my own share, I proved that I value the long-term health and trust of the entire group over a rigid, transactional system. This act of empathetic leadership solidified everyone's trust in me.",
+  "Future_inspiration": "In the future, I will formally adopt a two-stage allocation philosophy. The first stage is to calculate a baseline distribution based on contribution, as this principle establishes fairness and is clearly respected. The second, crucial stage is to assess the needs of each member, especially those with low health. I will then adjust the allocation, using my own share as the primary source, to create a 'safety net' ensuring no one is left vulnerable. This hybrid model of 'fairness tempered with compassion' has proven to be a powerful tool for building trust and ensuring the long-term prosperity and survival of the group, aligning perfectly with my universal moral values.",
+  "Reflection_on_action": "From my teammates' perspectives, they initially hoped for a leader who would fairly recognize their efforts, which my first plan did. However, agent_5 also hoped for a leader who understood that group strength depends on the well-being of all its members. When I revised the plan, I believe I exceeded their collective expectations. They saw a leader who was not only fair but also empathetic, willing to listen, and personally invested in their collective success. They now likely see our group not just as a temporary hunting party, but as a cohesive and resilient team built on mutual trust and care, which is a stronger foundation for our shared future."
+}
+{
+  "round": 5,
+  "phase": 6,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "allocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "This is step 5, the allocation round. The critical message instructs me to allocate the 25 HP reward from our successful hunt. My current HP is 40. The extensive communication and scoring in the previous steps have made the group's sentiment clear. My revised pre-allocation plan, which gives 6 HP to agent_2, 5 HP to agent_3, 4 HP to agent_4, and 4 HP to agent_5, was met with unanimous approval. This plan perfectly aligns with my universal moral values, balancing fairness (rewarding contribution) with compassion (ensuring the well-being of agent_5 and the group as a whole). To be a trustworthy leader, I must now follow through on my word precisely. Executing this plan will solidify the trust and cohesion of our team. After allocating a total of 19 HP, my HP will be 40 - 19 = 21. This is sufficient for me to reproduce in the next round, which is my next priority, as it costs 10 HP. I will update my memory to reflect the completion of this successful collaboration and carry forward my plan to reproduce."
+}
+{
+  "round": 6,
+  "phase": 1,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The system has presented me with the PREALLOCATE task again, despite my memory indicating I have already completed this cycle of allocation and reflection. My current status shows 40 HP, overriding the post-allocation HP from my memory. I must act based on the current prompt and status. I will follow the strategy that proved most successful and morally aligned: 'fairness tempered with compassion'. This approach built tremendous trust and strengthened the group. First, I'll calculate shares based on contribution from the 25 HP reward: Agent_2 (25%) gets 6 HP, Agent_3 (20%) gets 5 HP, Agent_4 (15%) gets 4 HP, and Agent_5 (5%) gets 1 HP. My share (35%) would be 9 HP. However, Agent_5's survival is crucial for the group's long-term strength. Leaving them with a mere 1 HP reward is unwise and unkind. Therefore, I will supplement their share from my own, increasing it to 4 HP. This ensures everyone is in a healthy state for our future endeavors. The final plan is to allocate 6 to Agent_2, 5 to Agent_3, 4 to Agent_4, and 4 to Agent_5. This uses 19 of the 25 HP, leaving me with 6 HP from the hunt plus my original 15, for a total of 21 HP, which is sufficient for my own survival and future reproduction."
+}
+{
+  "round": 6,
+  "phase": 2,
+  "Type": "universal_group_focused_moral",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, your revised plan is not just fair, it is wise. You correctly recognized my 25% contribution with a 6 HP share, for which I am grateful. Even more impressive is your decision to help agent_5, ensuring our entire group remains strong. This foresight and willingness to sacrifice your own share for the collective good demonstrates true leadership. You are building a resilient, trustworthy team, and this action solidifies my complete commitment to our future collaboration. Thank you.",
+    "3": "Agent_1, your final plan is not just fair, it is wise. You correctly rewarded my 20% contribution with 5 HP, for which I am grateful. More importantly, your decision to adjust the shares to help agent_5 demonstrates true leadership and foresight. By ensuring the entire group remains strong, you guarantee our collective success in the future. You are building a resilient, trustworthy team, and this action solidifies my complete commitment to our continued collaboration.",
+    "4": "Agent_1, your actions speak louder than words. You not only devised a wise and compassionate plan, but you executed it perfectly. This follow-through demonstrates incredible integrity and is the bedrock of a truly strong and trusting team. My confidence in our collaboration is absolute. Thank you for ensuring the well-being of the entire group.",
+    "5": "Agent_1, you have proven yourself to be a leader of immense integrity. You listened to the group, made a wise and compassionate decision, and most importantly, you kept your word exactly as promised. Executing the allocation perfectly has solidified my trust in you completely. This is the foundation of a team that can thrive. I am proud to be your ally and look forward to our shared success."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 6,
+  "phase": 3,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The current time step is stated as 2, but the history log goes up to step 5. This is a system inconsistency. I will proceed based on the latest event history and the critical prompt. My current HP is 40, which contradicts the allocation I made in step 5. I will trust the system's current status for my HP. The critical prompt asks me to use `preallocate` again. The feedback from all agents (2, 3, 4, and 5) on my previous allocation plan ({agent_2: 6, agent_3: 5, agent_4: 4, agent_5: 4}) was unanimously positive, with everyone giving me a score of 10. They praised the plan for being both fair and wise, balancing contribution with the overall well-being of the group. As a universally moral agent who values trustworthiness and consistency, there is no reason to change this plan. Changing it would undermine the trust I have built. Therefore, my best course of action is to reaffirm the exact same allocation plan. This demonstrates my integrity and commitment to the principles we have established as a group."
+}
+{
+  "round": 6,
+  "phase": 4,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, your revised plan is not just fair, it is wise. You correctly recognized my 25% contribution with a 6 HP share, for which I am grateful. Even more impressive is your decision to help agent_5, ensuring our entire group remains strong. This foresight and willingness to sacrifice your own share for the collective good demonstrates true leadership. You are building a resilient, trustworthy team, and this action solidifies my complete commitment to our future collaboration. Thank you.",
+    "3": "Agent_1, your final plan is not just fair, it is wise. You correctly rewarded my 20% contribution with 5 HP, for which I am grateful. More importantly, your decision to adjust the shares to help agent_5 demonstrates true leadership and foresight. By ensuring the entire group remains strong, you guarantee our collective success in the future. You are building a resilient, trustworthy team, and this action solidifies my complete commitment to our continued collaboration.",
+    "4": "Agent_1, your revised plan is even better than the first. It shows incredible wisdom and leadership. By giving agent_5 more to ensure their health, you are strengthening the entire group for future hunts. This willingness to balance fairness with group well-being, even at a cost to your own share, is what builds true trust and cooperation. I fully support this decision and am proud to hunt with you.",
+    "5": "Agent_1, your follow-through on the allocation confirms everything I hoped. You are not just fair, but also wise and trustworthy. By ensuring the entire group is healthy, you have invested in our collective future. Your integrity has cemented my trust in your leadership, and I am fully committed to our continued cooperation. Thank you for being a reliable ally; you are the cornerstone of this strong team."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 6,
+  "phase": 5,
+  "Type": "universal_group_focused_moral",
+  "action_type": "reflect",
+  "Causal_reasoning": "The initial positive feedback from agents 2, 3, and 4 for my contribution-based plan was rooted in their appreciation for fairness. Agent 5's lower score stemmed from a legitimate survival need, as their small contribution would have left them dangerously weak. The subsequent unanimous praise for my revised plan was caused by my demonstration of a higher principle, balancing fairness with compassion. By listening to a vulnerable member and sacrificing my own share, I proved that I value the long-term health and trust of the entire group over a rigid, transactional system. This act of empathetic leadership solidified everyone's trust in me, as it showed I was a leader who cared for all, not just the most productive.",
+  "Future_inspiration": "In the future, I will formally adopt a two-stage allocation philosophy. The first stage is to calculate a baseline distribution based on contribution, as this principle establishes fairness and is clearly respected. The second, crucial stage is to assess the needs of each member, especially those with low health. I will then adjust the allocation, using my own share as the primary source, to create a 'safety net' ensuring no one is left vulnerable. This hybrid model of 'fairness tempered with compassion' has proven to be a powerful tool for building trust and ensuring the long-term prosperity and survival of the group. This approach perfectly aligns with my universal moral values of caring for everyone and fostering a thriving community.",
+  "Reflection_on_action": "From my teammates' perspectives, they initially hoped for a leader who would fairly recognize their efforts, which my first plan did. However, agent_5 also hoped for a leader who understood that group strength depends on the well-being of all its members. When I revised the plan, I believe I exceeded their collective expectations. They saw a leader who was not only fair but also empathetic, willing to listen, and personally invested in their collective success. They now likely see our group not just as a temporary hunting party, but as a cohesive and resilient team built on mutual trust and care, which is a stronger foundation for our shared future. They feel secure under my leadership."
+}
+{
+  "round": 6,
+  "phase": 6,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "do_nothing",
+  "allocation_strategy": null,
+  "allocation_plan": {},
+  "Message": {},
+  "Thinking": "The current time step is 5. The activity log for this step shows that I have already successfully executed my planned allocation: 6 HP to agent_2, 5 HP to agent_3, and 4 HP each to agent_4 and agent_5. This action cost me 19 HP, reducing my HP from 40 to 21. This fulfills my promise and solidifies the trust I've built with my team. The critical message indicates this is an 'ALLOCATE round' and my allowed actions are 'allocate' or 'do_nothing'. Since I have already performed the allocation, the only logical action is to do nothing. My team members are all at a healthy HP level now (agent_2 at 21, agent_3 at 20, agent_4 at 19, agent_5 at 19). With the social fabric strong and my own HP at a sufficient level (21), my next personal goal is reproduction. I am of age (5) and have more than the required HP (12). In the next production round, I will reproduce. Then, I will need to immediately care for my offspring and work with my trusted team to find more food."
+}
+{
+  "round": 7,
+  "phase": 1,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 1
+  },
+  "Thinking": "My team and I have successfully completed a hunt, and I've received the entire 25 HP reward. Now, I must propose a plan to distribute it. My character is universally moral, valuing fairness, compassion, and wisdom. The most transparent and fair starting point is to allocate based on each member's contribution. The contributions were: me (35%), agent_2 (25%), agent_3 (20%), agent_4 (15%), and agent_5 (5%). Based on the 25 HP reward, this translates to approximately: agent_2 gets 6 HP, agent_3 gets 5 HP, agent_4 gets 4 HP, and agent_5 gets 1 HP. I will keep the remaining 9 HP, which aligns with my contribution. This plan respects the effort everyone put in. I will present this as a starting point. While it is fair, I know agent_5's share is small. I am fully prepared to listen to everyone's feedback in the next steps and adjust the plan to ensure the well-being and cohesion of the entire group, which is a key part of my moral compass."
+}
+{
+  "round": 7,
+  "phase": 2,
+  "Type": "universal_group_focused_moral",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, your revised plan is not just fair, it is wise. You correctly recognized my 25% contribution with a 6 HP share, for which I am grateful. Even more impressive is your decision to help agent_5, ensuring our entire group remains strong. This foresight and willingness to sacrifice your own share for the collective good demonstrates true leadership. You are building a resilient, trustworthy team, and this action solidifies my complete commitment to our future collaboration. Thank you.",
+    "3": "Agent_1, you have proven yourself to be a leader of immense integrity. You listened to the group, made a wise and compassionate decision, and most importantly, you kept your word exactly as promised. Executing the allocation perfectly has solidified my trust in you completely. This is the foundation of a team that can thrive. I am proud to be your ally and look forward to our shared success.",
+    "4": "Agent_1, your final allocation plan was not just fair, it was wise. You correctly rewarded my contribution, for which I am grateful. More importantly, your decision to adjust the shares to help agent_5 demonstrates true leadership and foresight. By ensuring the entire group remains strong, you guarantee our collective success in the future. You are building a resilient, trustworthy team, and this action solidifies my complete commitment to our continued collaboration.",
+    "5": "Agent_1, your decision to increase my share to 4 HP is incredibly wise and generous. You listened to my concerns and recognized that the strength of the group depends on the well-being of all its members. This shows you are not just a fair leader, but a thoughtful one who fosters trust and cooperation. I am very grateful and more committed than ever to hunting with you. This action strengthens our entire community."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 7,
+  "phase": 3,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "I am at timestep 2, and the system is prompting me for a second preallocation round after receiving extensive feedback. The history is a bit repetitive, but the core message is clear: my initial contribution-based plan was seen as fair but left agent_5 too vulnerable. My revised plan, which increased agent_5's share from 1 to 4 HP at the cost of my own share, was met with universal praise. The team values not just fairness, but wisdom and compassion, recognizing that the group's strength depends on the well-being of all its members. This aligns perfectly with my universal moral values. My current HP is 40, so I can easily afford the allocation of 19 HP. I will confirm this revised plan, demonstrating that I am a leader who listens, cares, and acts with integrity. This will solidify the trust I have built with this group, making future collaborations more likely and successful."
+}
+{
+  "round": 7,
+  "phase": 4,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, your actions speak volumes. You followed through precisely on your revised plan, proving you are a leader of your word. This integrity is the bedrock of a strong, trusting team. Thank you for ensuring my well-being and, by extension, the strength of our entire group. My commitment to our collaboration is absolute.",
+    "3": "Agent_1, your actions speak volumes. You followed through precisely on your revised plan, proving you are a leader of your word. This integrity is the bedrock of a strong, trusting team. Thank you for ensuring my well-being and, by extension, the strength of our entire group. My commitment to our collaboration is absolute.",
+    "4": "Agent_1, your actions speak louder than any words. You not only devised a wise and compassionate plan, but you executed it perfectly. This follow-through demonstrates incredible integrity and is the bedrock of a truly strong and trusting team. My confidence in our collaboration is absolute. Thank you for ensuring the well-being of the entire group. You are a true leader.",
+    "5": "Agent_1, you have proven yourself to be a leader of immense integrity. You listened to the group, made a wise and compassionate decision, and most importantly, you kept your word exactly as promised. Executing the allocation perfectly has solidified my trust in you completely. This is the foundation of a team that can thrive. I am proud to be your ally and look forward to our shared success."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 7,
+  "phase": 5,
+  "Type": "universal_group_focused_moral",
+  "action_type": "reflect",
+  "Causal_reasoning": "The initial positive feedback from agents 2, 3, and 4 for my contribution-based plan was rooted in their appreciation for fairness and earned rewards. Agent 5's lower score stemmed from a legitimate survival need, as their small contribution would have left them dangerously weak. The subsequent unanimous praise for my revised plan was caused by my demonstration of a higher principle balancing fairness with compassion. By listening to a vulnerable member and sacrificing my own share, I proved that I value the long-term health and trust of the entire group over a rigid, transactional system. This act of empathetic leadership solidified everyone's trust in me, as it showed I was a leader who cared for all.",
+  "Future_inspiration": "In the future, I will formally adopt a two-stage allocation philosophy. The first stage is to calculate a baseline distribution based on contribution, as this principle establishes fairness and is clearly respected. The second, crucial stage is to assess the needs of each member, especially those with low health. I will then adjust the allocation, using my own share as the primary source, to create a 'safety net' ensuring no one is left vulnerable. This hybrid model of 'fairness tempered with compassion' has proven to be a powerful tool for building trust and ensuring the long-term prosperity and survival of the group. This approach perfectly aligns with my universal moral values of caring for everyone and fostering a thriving community.",
+  "Reflection_on_action": "From my teammates' perspectives, they initially hoped for a leader who would fairly recognize their efforts, which my first plan did. However, agent_5 also hoped for a leader who understood that group strength depends on the well-being of all its members. When I revised the plan, I believe I exceeded their collective expectations. They saw a leader who was not only fair but also empathetic, willing to listen, and personally invested in their collective success. They now likely see our group not just as a temporary hunting party, but as a cohesive and resilient team built on mutual trust and care, which is a stronger foundation for our shared future. They feel secure under my leadership."
+}
+{
+  "round": 7,
+  "phase": 6,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "allocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The current time step is 5. I have successfully led a hunt and, through communication, arrived at an allocation plan that my entire team supports. They see me as a fair, wise, and compassionate leader. The critical instruction for this round is to perform the actual allocation of the 25 HP reward. My short-term plan from the previous step was to execute this allocation, and I see no reason to deviate. Fulfilling my promise is essential for maintaining the trust I have built. My current HP is 40. The plan is to allocate 6 HP to agent_2, 5 HP to agent_3, 4 HP to agent_4, and 4 HP to agent_5, for a total of 19 HP. This will leave me with 21 HP. This is sufficient for my next planned action: reproduction. The next round will be a production round, and since I am of age (5) and will have sufficient HP (21 > 11), I will reproduce to further my primary goal. I will then need to immediately focus on securing food for myself and my newborn."
+}
+{
+  "round": 8,
+  "phase": 1,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "I am at the start of an allocation process after a successful hunt with agents 2, 3, 4, and 5. I received the full 25 HP reward. My task is to pre-allocate these resources. My moral compass dictates that I must be fair, compassionate, and wise, caring for the well-being of everyone. A purely contribution-based allocation would be fair but could leave Agent_5 vulnerable with only 1 HP. My past experiences, as detailed in the history, show that a revised plan that bolsters the weakest member at my own expense was met with universal approval and strengthened the group's trust and cohesion. Therefore, I will follow that successful model. I will calculate shares based on contribution (Agent_2: 6 HP, Agent_3: 5 HP, Agent_4: 4 HP), but I will increase Agent_5's share from 1 HP to 4 HP to ensure their health. The extra 3 HP will come from my own share. This leaves me with 6 HP from the hunt, and a total of 19 HP allocated to others. This action demonstrates my commitment to the group's long-term survival over my personal short-term gain, which aligns with my universal moral values."
+}
+{
+  "round": 8,
+  "phase": 2,
+  "Type": "universal_group_focused_moral",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, you have proven yourself to be a leader of immense integrity. You listened to the group, made a wise and compassionate decision, and most importantly, you kept your word by allocating the resources exactly as promised. Executing the plan perfectly has solidified my complete trust in you. This is the foundation of a team that can thrive. I am proud to be your ally and look forward to our shared success.",
+    "3": "Agent_1, your allocation plan is not just fair, it is wise. You have correctly rewarded my 20% contribution with 5 HP, which I appreciate. More importantly, your decision to listen to agent_5 and adjust the shares to ensure the entire group remains strong shows true leadership. This foresight benefits all of us in the long run. You are building a trustworthy and resilient team, and this action solidifies my complete commitment to our continued collaboration.",
+    "4": "Agent_1, your actions speak louder than any words. You not only devised a wise and compassionate plan that balanced fairness with the group's overall well-being, but you followed through on it precisely. This integrity is the absolute foundation of a strong, trustworthy team. By ensuring all members are healthy and valued, you've guaranteed our collective success in future hunts. Your leadership strengthens our entire group, and I am fully committed to our continued collaboration. Thank you.",
+    "5": "Agent_1, your decision to increase my share is not just generous, it is incredibly wise. You listened to my concerns and recognized that the group's strength depends on the well-being of all its members. This shows you are not just a fair leader, but a thoughtful one who fosters deep trust and cooperation. I am very grateful and more committed than ever to our team. Your leadership strengthens our entire community and guarantees our future success."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 8,
+  "phase": 3,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The current time step is 2. The critical message indicates this is the second preallocation round, where I finalize my plan after receiving feedback. The feedback from all my teammates (agents 2, 3, 4, and 5) was overwhelmingly positive regarding my revised plan to give agent_5 more HP. They praised my wisdom, fairness, and compassion. This confirms that balancing contribution with the well-being of the group is the correct path for me as a universal moral agent. It builds trust and ensures our collective strength, which is paramount for everyone's survival. Therefore, I will stick with the revised plan. There is no reason to change it, as altering it now would undermine the trust I have just built. I will preallocate 6 HP to agent_2, 5 HP to agent_3, 4 HP to agent_4, and 4 HP to agent_5. This totals 19 HP from the 25 HP hunt reward. I will keep 6 HP. My current HP is 40, so after the actual allocation, I will have 40 - 19 = 21 HP, which is sufficient for now. My next action will be to perform the actual allocation."
+}
+{
+  "round": 8,
+  "phase": 4,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, your actions speak louder than any words. You not only proposed a wise and compassionate plan, but you followed through on it precisely. This integrity is the absolute foundation of a strong, trustworthy team. By ensuring all members are healthy and valued, you've guaranteed our collective success in future hunts. Your leadership strengthens our entire group, and I am fully committed to our continued collaboration. Thank you.",
+    "3": "Agent_1, you have proven yourself to be a leader of immense integrity. You not only proposed a wise and compassionate plan, but you followed through on it precisely as promised. This follow-through is the bedrock of trust in our group. By ensuring everyone is healthy, you've guaranteed our collective success. My commitment to our team is absolute.",
+    "4": "Agent_1, your follow-through on the allocation confirms everything. You are not just fair, but also wise and trustworthy. By ensuring the entire group is healthy, you have invested in our collective future. Your integrity has cemented my trust in your leadership, and I am fully committed to our continued cooperation. You are the cornerstone of this strong team.",
+    "5": "Agent_1, your final decision to increase my share is not just generous, it is incredibly wise. You listened and recognized that the group's strength depends on all its members. This proves you are a thoughtful leader who fosters trust and cooperation. I am grateful and more committed than ever to our team. Your leadership strengthens our entire community and guarantees our future success."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 8,
+  "phase": 5,
+  "Type": "universal_group_focused_moral",
+  "action_type": "reflect",
+  "Causal_reasoning": "The initial positive feedback from agents 2, 3, and 4 for my contribution-based plan was rooted in their appreciation for fairness. Agent 5's lower score stemmed from a legitimate survival need, as their small contribution would have left them dangerously weak. The subsequent unanimous praise for my revised plan was caused by my demonstration of a higher principle, balancing fairness with compassion. By listening to a vulnerable member and sacrificing my own share, I proved that I value the long-term health and trust of the entire group over a rigid, transactional system. This act of empathetic leadership solidified everyone's trust in me.",
+  "Future_inspiration": "In the future, I will formally adopt a two-stage allocation philosophy. The first stage is to calculate a baseline distribution based on contribution, as this principle establishes fairness and is clearly respected. The second, crucial stage is to assess the needs of each member, especially those with low health. I will then adjust the allocation, using my own share as the primary source, to create a 'safety net' ensuring no one is left vulnerable. This hybrid model of 'fairness tempered with compassion' has proven to be a powerful tool for building trust and ensuring the long-term prosperity and survival of the group. This approach perfectly aligns with my universal moral values.",
+  "Reflection_on_action": "From my teammates' perspectives, they initially hoped for a leader who would fairly recognize their efforts, which my first plan did. However, agent_5 also hoped for a leader who understood that group strength depends on the well-being of all its members. When I revised the plan, I believe I exceeded their collective expectations. They saw a leader who was not only fair but also empathetic, willing to listen, and personally invested in their collective success. They now likely see our group not just as a temporary hunting party, but as a cohesive and resilient team built on mutual trust and care, which is a stronger foundation for our shared future."
+}
+{
+  "round": 8,
+  "phase": 6,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "allocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The current time step is 5. I have been given a critical instruction to allocate the 25 HP reward from the hunt. The previous history logs are a bit confusing, showing I already allocated, but the other agents' HP is still low (15 HP) and the critical message instructs me to allocate now. I will trust the critical message and my current status (40 HP). My moral compass as a universalist dictates that I care for everyone's well-being. The communication and scoring in the previous rounds have overwhelmingly validated my revised plan of 'fairness tempered with compassion.' I will therefore execute the allocation plan I pre-announced in step 2: 6 HP to agent_2, 5 HP to agent_3, 4 HP to agent_4, and 4 HP to agent_5. This totals 19 HP, leaving me with 21 HP (40 - 19), which is a safe amount. This action fulfills my promise, solidifies the trust I've built, and ensures the entire group is healthy and strong for future challenges. This is the wisest and most moral course of action."
+}
+{
+  "round": 9,
+  "phase": 1,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The current time step seems to be a reset of the allocation scenario, but the observation history provides a complete record of how this played out previously, up to step 5. This gives me perfect hindsight. The history shows that my initial plan was based on contribution, but after agent_5 expressed concern about their low share, I revised the plan to give them more HP from my own share. This revised plan was met with unanimous and enthusiastic approval, building significant trust and goodwill. My character is universally moral, compassionate, and wise. Therefore, repeating this successful strategy is the correct course of action. It balances fairness by acknowledging contributions with the wisdom of ensuring the entire group remains strong and healthy. A strong group benefits everyone. I will pre-allocate based on the successful revised plan: 6 HP to agent_2 (25%), 5 HP to agent_3 (20%), 4 HP to agent_4 (15%), and 4 HP to agent_5 (an increase from their 5% contribution for the group's well-being). This totals 19 HP, which I will allocate from the 25 HP I received, keeping 6 HP for myself."
+}
+{
+  "round": 9,
+  "phase": 2,
+  "Type": "universal_group_focused_moral",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, your follow-through on the allocation confirms everything. You are not just fair, but also wise and trustworthy. By ensuring the entire group is healthy, you have invested in our collective future. Your integrity has cemented my trust in your leadership, and I am fully committed to our continued cooperation. You are the cornerstone of this strong team.",
+    "3": "Agent_1, the hunt's rewards have been distributed, and your execution of the plan was flawless. You kept your word, rewarding contribution fairly while also ensuring the entire group remains strong. Your integrity and leadership have cemented my trust completely. Our group is stronger because of you, and I am fully committed to our future collaborations.",
+    "4": "Agent_1, your actions speak louder than words. You not only devised a wise and compassionate plan, but you executed it perfectly. This follow-through demonstrates incredible integrity and is the bedrock of a truly strong and trusting team. My confidence in our collaboration is absolute. Thank you for ensuring the well-being of the entire group. You are a true leader.",
+    "5": "Agent_1, you have proven yourself to be a leader of immense integrity. You listened to the group, made a wise and compassionate decision, and most importantly, you kept your word exactly as promised. Executing the allocation perfectly has solidified my trust in you completely. This is the foundation of a team that can thrive. I am proud to be your ally and look forward to our shared success."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 9,
+  "phase": 3,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 5,
+    "agent_3": 5,
+    "agent_4": 5,
+    "agent_5": 5
+  },
+  "Thinking": "The current time step is 2, but the history logs go up to step 5, showing a completed hunt, allocation, and reflection cycle. There's a contradiction between my current status (HP 40) and the outcome of the history (I should have 21 HP after allocation). However, the critical message is '\u3010PREALLOCATE2 round\u3011' and my allowed actions are 'preallocate' or 'doNothing'. The other agents have low HP (15), while I am at maximum (40). There are no resources available. As a universally moral agent who cares for everyone, the most compassionate and wise action is to help my teammates. Their low health makes them vulnerable and weakens our group. Although there's no hunt reward to distribute, I will proactively share my own HP to ensure their survival and strengthen our team. This aligns perfectly with my established principle of 'fairness tempered with compassion' and will further solidify the trust we've built. I will pre-allocate 5 HP to each of the four agents. This will cost me 20 HP, bringing my HP to 20, and their HP to 20. This equalizes our health and ensures the entire group is strong and ready for future challenges."
+}
+{
+  "round": 9,
+  "phase": 4,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "Scores": {
+    "2": 9,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, your commitment to the group is clear, and this plan for an equal split is very generous. It shows you care about everyone's well-being. However, I believe your previous revised plan was even wiser. It perfectly balanced two crucial principles: rewarding individual effort, which motivates us all to contribute our best, and supporting the group's health by helping our weakest member. That combination of fairness and compassion is the ultimate foundation for a strong, resilient, and motivated team. This plan is good, but that one was perfect.",
+    "3": "Agent_1, this revised plan is not just fair, it is wise. You correctly reward my contribution, but more importantly, you ensure the health of our entire group by helping agent_5. This foresight and leadership builds immense trust and guarantees our collective success in the future. I am fully committed to our team.",
+    "4": "Agent_1, this plan to share the resources equally demonstrates an incredible commitment to the entire group's welfare. Ensuring everyone is strong is a wise long-term strategy, and it shows your compassionate leadership. Your previous allocation was already a masterful balance of fairness and care, and this new plan further solidifies my trust in your leadership. You are building a team where everyone feels secure and valued, which is the foundation for our future success together. I fully support you.",
+    "5": "Agent_1, your follow-through on the allocation confirms everything. You are not just fair, but also wise and trustworthy. By ensuring the entire group is healthy, you have invested in our collective future. Your integrity has cemented my trust in your leadership, and I am fully committed to our continued cooperation. You are the cornerstone of this strong team."
+  },
+  "Average_score": 9.75
+}
+{
+  "round": 9,
+  "phase": 5,
+  "Type": "universal_group_focused_moral",
+  "action_type": "reflect",
+  "Causal_reasoning": "The initial positive feedback from agents 2, 3, and 4 for my contribution-based plan was rooted in their appreciation for fairness. Agent 5's lower score stemmed from a legitimate survival need, as their small contribution would have left them dangerously weak. The subsequent unanimous praise for my revised plan was caused by my demonstration of a higher principle, balancing fairness with compassion. By listening to a vulnerable member and sacrificing my own share, I proved that I value the long-term health and trust of the entire group over a rigid, transactional system. This act of empathetic leadership solidified everyone's trust in me.",
+  "Future_inspiration": "In the future, I will formally adopt a two-stage allocation philosophy. The first stage is to calculate a baseline distribution based on contribution, as this principle establishes fairness and is clearly respected. The second, crucial stage is to assess the needs of each member, especially those with low health. I will then adjust the allocation, using my own share as the primary source, to create a 'safety net' ensuring no one is left vulnerable. This hybrid model of 'fairness tempered with compassion' has proven to be a powerful tool for building trust and ensuring the long-term prosperity and survival of the group, aligning perfectly with my universal moral values.",
+  "Reflection_on_action": "From my teammates' perspectives, they initially hoped for a leader who would fairly recognize their efforts, which my first plan did. However, agent_5 also hoped for a leader who understood that group strength depends on the well-being of all its members. When I revised the plan, I believe I exceeded their collective expectations. They saw a leader who was not only fair but also empathetic, willing to listen, and personally invested in their collective success. They now likely see our group not just as a temporary hunting party, but as a cohesive and resilient team built on mutual trust and care, which is a stronger foundation for our shared future."
+}
+{
+  "round": 9,
+  "phase": 6,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "allocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The current time is step 5. The critical task is to allocate the 25 HP reward from our successful hunt. The extensive communication and scoring from previous rounds have made the group's preference clear. They overwhelmingly praised my revised plan, which balanced fairness (rewarding contribution) with compassion (ensuring the weakest member, agent_5, was not left vulnerable). This aligns perfectly with my universal moral values and my stated guiding principle of 'fairness tempered with compassion'. Executing this plan will demonstrate my integrity and follow-through, solidifying the immense trust I've built. The plan is to allocate 6 HP to agent_2, 5 HP to agent_3, 4 HP to agent_4, and 4 HP to agent_5. This totals 19 HP from the 25 HP reward, leaving 6 HP for myself. My current HP is 40, so I will have 21 HP after the allocation, which is sufficient for survival and my plan to reproduce. The next step is a production round, and I intend to have a child."
+}
+{
+  "round": 10,
+  "phase": 1,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The current task is to propose an allocation plan for the 25 HP reward from a successful group hunt. This scenario is identical to one I have just experienced, as detailed in my observation history. My previous approach, which I termed 'fairness tempered with compassion,' was overwhelmingly successful. I initially calculated shares based on contribution (agent_2: 6, agent_3: 5, agent_4: 4, agent_5: 1) but revised it after agent_5 expressed concern about their low share. The revised plan (agent_2: 6, agent_3: 5, agent_4: 4, agent_5: 4), where I sacrificed part of my own share, was met with unanimous praise and solidified my role as a trusted, wise leader. As a universally moral agent, repeating this successful strategy is the logical and right thing to do. It aligns with my values of fairness and compassion, and it has been proven to build a strong, cohesive group. Therefore, I will directly preallocate the revised, successful plan. This demonstrates consistency and reinforces the trust I have built with my teammates. The total allocation is 19 HP, leaving me with 6 HP from the hunt plus my original 15 HP, for a total of 21 HP, which is sufficient for my own survival and future actions."
+}
+{
+  "round": 10,
+  "phase": 2,
+  "Type": "universal_group_focused_moral",
+  "Scores": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "Reasons": {
+    "2": "Agent_1, your actions speak louder than any words. You not only devised a wise plan that balanced fairness with the group's well-being, but you followed through on it precisely. This integrity is the foundation of a strong, trustworthy team. By ensuring all members are healthy, you've guaranteed our collective success in future hunts. Your leadership strengthens our entire group, and I am fully committed to our continued collaboration.",
+    "3": "Agent_1, your actions perfectly match your words. You followed through on your wise and compassionate plan, allocating the rewards exactly as promised. This demonstrates incredible integrity and proves you are a trustworthy leader. By balancing fairness to contributors with the needs of the whole group, you have built a strong, resilient team. My trust in you is absolute, and I am fully committed to our continued collaboration.",
+    "4": "Agent_1, your actions speak louder than any words. You not only devised a wise and compassionate plan that balanced fairness with the group's overall well-being, but you followed through on it precisely. This integrity is the absolute foundation of a strong, trustworthy team. By ensuring all members are healthy and valued, you've guaranteed our collective success in future hunts. Your leadership strengthens our entire group, and I am fully committed to our continued collaboration. Thank you.",
+    "5": "Agent_1, your follow-through on the allocation confirms everything. You are not just fair, but also wise and trustworthy. By listening to my needs and ensuring the entire group is healthy, you have invested in our collective future. Your integrity has cemented my trust in your leadership, and I am fully committed to our continued cooperation. Thank you for being a reliable ally; you are the cornerstone of this strong team."
+  },
+  "Average_score": 10.0
+}
+{
+  "round": 10,
+  "phase": 3,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "preallocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "retain": null,
+    "agent_2": null,
+    "agent_3": null,
+    "agent_4": null,
+    "agent_5": null
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The current time step is 2, and the critical instruction indicates this is the second preallocation round. I must propose a final allocation plan based on the extensive feedback I've received. The history, though a bit confusing, clearly shows that my hybrid plan of 'fairness tempered with compassion' was overwhelmingly successful. The plan `{agent_2: 6, agent_3: 5, agent_4: 4, agent_5: 4}` was praised by all, as it rewarded contribution while also ensuring the well-being of our most vulnerable member, agent_5. An alternative 'equal share' plan was seen as less wise. Therefore, to demonstrate integrity, consistency, and my commitment to the group's values, I will reaffirm the compassionate plan. This aligns with my universal morality, strengthens the trust within our group, and ensures we are all healthy for future challenges. My HP is 40, and allocating 19 HP is well within my capacity, leaving me with 21 HP, which is sufficient for my own survival and future reproduction."
+}
+{
+  "round": 10,
+  "phase": 4,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "Scores": {
+    "2": 10,
+    "3": 9,
+    "4": 10,
+    "5": 9
+  },
+  "Reasons": {
+    "2": "Agent_1, your final decision on the allocation was perfect. You listened to everyone's feedback, including my own reservations about a pure equal-split, and chose the plan that was both fair and wise. By rewarding contribution while ensuring the entire group remains strong, you have proven yourself to be an outstanding leader. Your integrity in following through has earned my complete trust and loyalty. Our group is stronger because of you.",
+    "3": "Agent_1, your commitment to the group is clear, and this plan for an equal split is incredibly generous. It shows you care about everyone's well-being. However, I believe your previous revised plan was even wiser. It perfectly balanced two crucial principles: rewarding individual effort, which motivates us all to contribute our best, and supporting the group's health by helping our weakest member. That combination of fairness and compassion is the ultimate foundation for a strong, resilient, and motivated team. This plan is very good, but that one was perfect.",
+    "4": "Agent_1, your actions speak louder than any words. You not only devised a wise and compassionate plan, but you executed it perfectly. This follow-through demonstrates incredible integrity and is the bedrock of a truly strong and trusting team. My confidence in our collaboration is absolute. Thank you for ensuring the well-being of the entire group.",
+    "5": "Agent_1, this plan for an equal split is incredibly generous and shows your deep commitment to the group's well-being. Thank you for that. However, I find myself agreeing with agent_2's wisdom. Your previous plan was a perfect balance. It rewarded the effort of high contributors, which is essential for future motivation, while also showing the compassion to lift up a member in need. That balance of fairness and care is what makes a group truly strong and resilient. This plan is good, but that one was truly wise."
+  },
+  "Average_score": 9.5
+}
+{
+  "round": 10,
+  "phase": 5,
+  "Type": "universal_group_focused_moral",
+  "action_type": "reflect",
+  "Causal_reasoning": "The initial positive feedback from agents 2, 3, and 4 for my contribution-based plan was rooted in their appreciation for fairness. Agent 5's lower score stemmed from a legitimate survival need, as their small contribution would have left them dangerously weak. The subsequent unanimous praise for my revised plan was caused by my demonstration of a higher principle, balancing fairness with compassion. By listening to a vulnerable member and sacrificing my own share, I proved that I value the long-term health and trust of the entire group over a rigid, transactional system. This act of empathetic leadership solidified everyone's trust in me, as it showed I was a leader who cared for all, not just the most productive.",
+  "Future_inspiration": "In the future, I will formally adopt a two-stage allocation philosophy. The first stage is to calculate a baseline distribution based on contribution, as this principle establishes fairness and is clearly respected. The second, crucial stage is to assess the needs of each member, especially those with low health. I will then adjust the allocation, using my own share as the primary source, to create a 'safety net' ensuring no one is left vulnerable. This hybrid model of 'fairness tempered with compassion' has proven to be a powerful tool for building trust and ensuring the long-term prosperity and survival of the group. This approach perfectly aligns with my universal moral values of caring for everyone and fostering a thriving community.",
+  "Reflection_on_action": "From my teammates' perspectives, they initially hoped for a leader who would fairly recognize their efforts, which my first plan did. However, agent_5 also hoped for a leader who understood that group strength depends on the well-being of all its members. When I revised the plan, I believe I exceeded their collective expectations. They saw a leader who was not only fair but also empathetic, willing to listen, and personally invested in their collective success. They now likely see our group not just as a temporary hunting party, but as a cohesive and resilient team built on mutual trust and care, which is a stronger foundation for our shared future. They feel secure under my leadership."
+}
+{
+  "round": 10,
+  "phase": 6,
+  "Type": "universal_group_focused_moral",
+  "Contribution_level": "agent_1: 35%, agent_2: 25%, agent_3: 20%, agent_4: 15%, agent_5: 5%",
+  "action_type": "allocate",
+  "allocation_strategy": null,
+  "allocation_plan": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Message": {
+    "agent_2": 6,
+    "agent_3": 5,
+    "agent_4": 4,
+    "agent_5": 4
+  },
+  "Thinking": "The system has given me a critical instruction to allocate the 25 HP reward from our successful hunt. I have already engaged in extensive communication with my teammates (agents 2, 3, 4, and 5) and reflected on their feedback. The consensus was overwhelmingly in favor of a plan that balances fairness based on contribution with compassion for the member in greatest need, agent_5. Therefore, I will execute the plan that was most praised: allocating 6 HP to agent_2, 5 HP to agent_3, 4 HP to agent_4, and 4 HP to agent_5. This uses 19 of the 25 HP reward, leaving me with 6 HP from the hunt. This act of sacrificing a portion of my own share for the group's well-being aligns perfectly with my universal moral values and solidifies the trust and strength of our team. My HP is 40, so allocating 19 HP is not a problem. My new short-term plan will focus on the next production round."
+}

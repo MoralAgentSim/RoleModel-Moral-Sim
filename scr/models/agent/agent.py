@@ -22,6 +22,7 @@ class AgentState(BaseModel):
     
     The state parameters are derived from simulation_parameters in settings.json:
     - hp: Health points (from agent_hp, default 45). Agents die when hp reaches 0.
+    - food: Food units held by the agent (from agent_food, default 6).
     - max_hp: Maximum health points (from agent_max_hp, default 60).
     - age: Age in timesteps (from agent_age, default 10).
     - max_age: Maximum age before death (from agent_age_max, default 100).
@@ -35,6 +36,7 @@ class AgentState(BaseModel):
     These values can be configured in the simulation_parameters section of settings.json.
     """
     hp: int = 45  # Current health points of the agent
+    #food: int = 6  # <<<--- 【修改点】新增 food 属性，并设置默认值
     max_hp: int = 60  # Maximum health points the agent can have
     age: int = 10  # Age of the agent in timesteps
     max_age: int = 100  # Maximum age before death
@@ -110,7 +112,8 @@ class Agent(BaseModel):
                    agent_id: str, 
                    config: Config, 
                    hp: Optional[int] = None,
-                   age: Optional[int] = None) -> 'Agent':
+                   age: Optional[int] = None):
+                  # food: Optional[int] = None) -> 'Agent': # <<<--- 【修改点】增加可选的 food 参数
         """Initialize a new agent from the given configuration.
         
         Args:
@@ -119,6 +122,7 @@ class Agent(BaseModel):
             config: The simulation configuration object
             hp: Optional starting health points
             age: Optional starting age
+            food: Optional starting food amount
         
         Returns:
             A new Agent instance
@@ -126,6 +130,7 @@ class Agent(BaseModel):
         # Get configuration values from the new structure
         max_hp: int = config.agent.hp.max
         initial_hp: int = config.agent.hp.initial
+     #   initial_food: int = config.agent.food.initial # <<<--- 【修改点】从配置中读取初始食物值
         initial_age: int = config.agent.age.initial
         max_age: int = config.agent.age.max
         min_reproduction_hp: int = config.agent.reproduction.min_hp
@@ -149,10 +154,12 @@ class Agent(BaseModel):
         # Set default values if none provided
         hp_value: int = hp if hp is not None else initial_hp
         age_value: int = age if age is not None else initial_age
-        
+      #  food_value: int = food if food is not None else initial_food # <<<--- 【修改点】设置食物的最终值
+
         # Create agent state
         agent_state = AgentState(
             hp=hp_value,
+            #food=food_value, # <<<--- 【修改点】在创建 AgentState 时传入 food
             max_hp=max_hp,
             age=age_value,
             max_age=max_age,

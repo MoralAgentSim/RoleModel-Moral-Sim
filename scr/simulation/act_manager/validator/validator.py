@@ -13,7 +13,7 @@ from typing import Dict, Any, Tuple, Optional, List
 import json
 
 from scr.models.agent.responses import Response
-from scr.models.agent.actions import Collect, Allocate, Fight, Rob, Hunt, Reproduce, Communicate, DoNothing, Action, Score, Reflect, Invite, RespondToInvite, PreAllocate
+from scr.models.agent.actions import Collect, Allocate, Fight, Rob, Hunt, Reproduce, Communicate, DoNothing, Action, Score, Reflect, Invite, RespondToInvite, PreAllocate, ExploitResource
 from scr.models.simulation.checkpoint import Checkpoint
 from .rules import validate_json_syntax, validate_schema, validate_contextual_constraint
 

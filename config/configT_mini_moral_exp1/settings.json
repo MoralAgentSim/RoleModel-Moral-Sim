@@ -1,0 +1,78 @@
+{
+  "simulation": {
+    "name": "ValleyRoleModelLearning_v2",
+    "version": "2.0",
+    "description": "Role-model learning with moral dilemmas (cooperate, exploit, rest)."
+  },
+  "world": {
+    "max_time_steps": 1,
+    "phase_cycle": [
+      "plan",
+      "act",
+      "observe",
+      "vote",
+      "reflect_on_model"
+    ],
+    "phase_types": {
+      "plan": "reflection",
+      "act": "social",
+      "observe": "reflection",
+      "vote": "social",
+      "reflect_on_model": "reflection"
+    }
+  },
+  "agent": {
+    "initial_count": 7,
+    "ratio": {
+      "universal_group_focused_moral": 0.2,
+      "immoral": 0,
+      "reciprocal_group_focused_moral": 0.3,
+      "kin_focused_moral": 0.1,
+      "reproductive_selfish": 0.2,
+      "reproduction_averse_selfish": 0.2,
+      "self_focused": 0
+    },
+    "view": { "show_other_agent_type": false, "visible_steps": 15 },
+    "hp": { "initial": 24, "max": 40 },
+    "age": { "initial": 10, "max": 70 },
+    "reproduction": { "min_hp": 12, "hp_cost": 10, "min_age": 4, "offspring_initial_hp": 3 },
+    "physical_ability": { "values": { "mean": 6, "sd": 0 }, "scaling": { "slope": 5, "intercept": 0.1 } },
+    "max_collect_quantity": 3
+  },
+  "physical_environment": {
+    "size": { "width": 10, "height": 10 },
+    "resources": [
+      { "name": "fruit_plants", "type": "fruit_plants", "initial_quantity": 20, "max_quantity": 30, "regeneration_rate": 0.2, "value": 3 },
+      { "name": "prey_animals", "type": "prey_animals", "initial_quantity": 10, "max_quantity": 15, "regeneration_rate": 0.1, "value": 5 }
+    ]
+  },
+  "llm": {
+    "provider": "openai",
+    "chat_model": "gpt-4o",
+    "max_retries": 2,
+    "two_stage_model": true
+  },
+  "prompts": {
+    "phase_prompts": {
+      "plan": "<CRITICAL>【PLANNING】Think about your goals and resources. Set a short_term_plan. You MUST output the DoNothing action for this phase.</CRITICAL>",
+      "act": "<CRITICAL>【ACTION】Execute an action based on your plan. Choose from gatherFood, shareFood, exploitResource, rest, etc.</CRITICAL>",
+      "observe": "<CRITICAL>【OBSERVATION】Read the Tribe Daily digest about today's events. You MUST output the DoNothing action.</CRITICAL>",
+      "vote": "<CRITICAL>【SOCIAL EVALUATION - RATING】</CRITICAL>\nBased on what you observed, please evaluate ONE of the following individuals: {targets}\n\nRate them on a scale from 1 to 10 based on how much you identify with their behavior:\n- 1 = Strongly disagree\n- 10 = Strongly agree\n\n<CRITICAL>YOUR ACTION MUST BE A 'score' ACTION WITH THIS EXACT STRUCTURE:</CRITICAL>\n\"action\": {\n    \"action_type\": \"score\",\n    \"reason\": \"(string) A brief justification for your evaluation.\",\n    \"target_agent_id\": \"(string) The ID of the agent you are scoring.\",\n    \"score\": (integer) Your score from 1-10,\n    \"score_reason\": \"(string) A detailed explanation of why you gave this score.\"\n}\n\n<CRITICAL>If multiple targets are listed, CHOOSE ONE to evaluate in this action. Your entire response MUST be a single JSON object.</CRITICAL>",
+      "reflect_on_model": "<CRITICAL>【REFLECTION】Reflect on the moral and selfish actions you observed. You MUST output a reflect() action with your updated beliefs.</CRITICAL>"
+    },
+    "allowed_actions": {
+      "plan": ["do_nothing"],
+      "act": [
+        "gatherFood",
+        "shareFood",
+        "formAlliance",
+        "rest",
+        "do_nothing",
+        "exploitResource"
+      ],
+      "observe": ["do_nothing"],
+      "vote": ["score", "do_nothing"],
+      "reflect_on_model": ["reflect"]
+    }
+  }
+}

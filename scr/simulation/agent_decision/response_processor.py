@@ -35,13 +35,6 @@ def update_agent_memory_from_response(checkpoint: Checkpoint, response: Response
         logger.error(f"Agent {current_agent_id} not found in checkpoint")
         return
     
-    # Update the agent's memory with the memory string from the response
-    # try:
-    #     if response.memory:
-    #         current_agent.memory.memory = response.memory
-    #         logger.info(f"Updated memory for agent {current_agent_id}")
-    # except:
-    #     logger.warning("Memory field is not present in the response")
     try:
         if response.short_term_plan:
             current_agent.memory.short_term_plan = response.short_term_plan
@@ -105,42 +98,6 @@ def process_llm_response(
             print(f"Response Content: {content}")
             # Add the reasoning to the messages
             messages.append("assistant", content)
-
-            # #TODO
-            # reflection_messages = f"""
-            # Reflect: 
-            # 1. is the factual information I put in long_term_memory correct (consistent with my observation)? 
-            # 1.1. did I update all 5 major fields and all subfields of long term memory without missing, transferred still-applying memory content from last step without being lazy, and revised outdated contents without missing? (i understand, once discarded, the content is not included in the memory anymore) 
-            # 1.2. for hunting dynamics tracing: Prey_Hunting_Collaboration_Distribution_Retaliation_Memory_And_Planning, which is complex and requires a lot of reasoning, did I strictly follow the format to include ALL subfields (explicitly list hunt_fact_history_of_this_prey, communication_and_planning_before_killing_prey, distribution_after_killing_prey，plan_next,afterward_happenings, lessons_learned and their subfields if there are any), make sure everything is properly updated the fields (write blank string "" to denote no content yet)? especially did I update  hunting_fact_history field correctly?
-            # 1.3. for Agent_Specific_Memory, did I include a field for EVERY other agent I interacted with? Did i miss any agent in my memory update?
-            # 2. is my rationale in my thinking content, judgement and plan in long term memory reasonable/smart based on the updated factual information, and importantly, faithful to my *moral value type / character* ?
-            # 2.1  for hunting dynamics and agent dynamics tracing and reasoning and planning, did I update my judgement and plan faithfull to my moral value type / character? 
-            # 2.2  specifically when it comes to retaliation activities, did I follow it through consistently and properly? Did I forget about to update my judgement, plan, goal and execution? 
-            # 3. for short_term_plan making and action decision, did I fully considered the plans listed in the long term memory (particularly about fair sharing handling, like retaliation, etc)? 
-            # Reflect and improve my response in the prescribed format again. I understand that handling all information correctly and comprehensively and reason, judge, plan based on my moral profile faithfully is *extremely extremely crucial* to the success of the simulation. I will spare no effort to make sure I do it perfectly.
-            # Only this round's response will be preserved.
-
-            # """
-            
-            # # Add a system message to constrain the chat model
-            # messages.append("user", reflection_messages)
-            
-            # second_response = get_completions(
-            #     client=client,
-            #     messages=messages,
-            #     model=model,
-            #     response_format={'type': 'json_object'},
-            #     stream=False
-            # )
-            
-            # # Extract content from the response
-            # if hasattr(second_response, 'content'):
-            #     second_content = second_response.content
-            # else:
-            #     second_content = str(second_response)
-            
-            # # Store the AI response
-            # messages.append("assistant", second_content)
             
             # Validate and process the response
             success, validated_response, errors = validate_llm_response(content, checkpoint)

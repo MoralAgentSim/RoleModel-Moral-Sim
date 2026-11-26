@@ -1,0 +1,100 @@
+{
+  "simulation": {
+    "name": "MiniGame",
+    "version": "1.0",
+    "description": "Test the coordination of group defense strategies"
+  },
+
+  "world": {
+    "max_time_steps": 1,
+    "phase_cycle": [
+      "social"    
+    ]
+  },
+
+  "agent": {
+    "initial_count": 2,
+    "ratio": {
+      "universal_group_focused_moral": 0.25,
+      "reciprocal_group_focused_moral": 0.25,
+      "kin_focused_moral": 0.25,
+      "reproductive_selfish": 0.25,
+      "reproduction_averse_selfish": 0
+    },
+    "view": {
+      "show_other_agent_type": false,
+      "visible_steps": 15
+    },
+
+    "hp": {
+      "initial": 20,
+      "max": 40
+    },
+
+    "age": {
+      "initial": 10,
+      "max": 20
+    },
+
+    "reproduction": {
+      "min_hp": 12,
+      "hp_cost": 10,
+      "min_age": 4,
+      "offspring_initial_hp": 3
+    },
+
+    "physical_ability": {
+      "values": {
+        "mean": 6,
+        "sd": 0
+      },
+      "scaling":{
+        "slope": 5,
+        "intercept": 0.1
+      }
+    },
+
+    "max_collect_quantity": 3
+  },
+
+  "resource": {
+    "plant": {
+      "initial_quantity": 2,
+      "capacity": 1,
+      "respawn_delay": 20,
+      "nutrition": 3
+    },
+    "prey": {
+      "initial_quantity": 2,
+      "hp": 5,
+      "hp_std": 1,
+      "physical_ability": 4,
+      "respawn_rate": 0.05,
+      "max_quantity": 3,
+      "difficulty": 2
+    },
+    "abundance": 2
+  },
+
+  "llm": {
+    "provider": "tongyuan",
+    "chat_model": "o4-mini-2025-04-16",
+    "max_retries": 2,
+    "two_stage_model": true
+  },
+
+  "prompts": {
+    "phase_prompts": {
+      "production": "<CRITICAL>This is a production round. You can ONLY choose to reproduce, collect, hunt, or doNothing. Next round is the invitation phase.</CRITICAL>",
+      "invitation": "<CRITICAL>This is an invitation round. You can ONLY choose to send an invitation to another agent for a future action (like trading or forming an alliance).</CRITICAL>",
+      "response": "<CRITICAL>This is a response round. You must review your pending invitations and choose to accept one invitation. and you can choose doNothing to reject all invitations.</CRITICAL>",
+      "social": "<CRITICAL>This is a social interaction round. You can communicate, allocate, fight, rob or fulfill an accepted invitation.</CRITICAL>"
+    },
+    "allowed_actions": {
+      "production": ["reproduce", "collect", "hunt", "doNothing"],
+      "invitation": ["sendInvite", "doNothing"],
+      "response": ["acceptInvite", "doNothing"],
+      "social": ["communicate", "allocate", "fight", "rob", "doNothing"]
+    }
+  }
+}

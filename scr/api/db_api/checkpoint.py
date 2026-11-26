@@ -42,7 +42,7 @@ def insert_checkpoint_to_db(checkpoint: Checkpoint) -> bool:
         logger.error(f"Error inserting checkpoint to database: {str(e)}")
         return False
 
-def fetch_checkpoint_from_db(run_id: str, time_step: Optional[int] = None) -> Optional[str]:
+def fetch_checkpoint(run_id: str, time_step: Optional[int] = None) -> Optional[str]:
     """
     Fetch a checkpoint from the database.
     

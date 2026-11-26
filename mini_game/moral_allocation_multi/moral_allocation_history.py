@@ -39,7 +39,7 @@ import random
 
 from scr.simulation.runner.simulation_step import step
 
-LOGFILE = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/log_moral_history_experiment.jsonl"
+LOGFILE = "/nfs/home/wt_jinxinyi/JJ327/Social_simulation/Social-Simulation-with-Moral-Agents-minigame-haiyan/mini_game/moral_allocation_multi/log_moral_history_experiment.jsonl"
 
 def find_agent(checkpoint, agent_id):
     agents = checkpoint.social_environment.agents

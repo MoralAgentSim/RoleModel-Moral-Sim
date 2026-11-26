@@ -10,15 +10,13 @@ from typing import Literal, Optional, Union, List, Dict, Any
 
 class ActionBase(BaseModel):
     action_type: str
-    reason: str 
+    reason: str
 
-#  ---------------- Collect ----------------
 class Collect(ActionBase):
     action_type: Literal["collect"]
-    resource_id: str  # ID of the specific resource to collect
-    quantity: int # Amount to collect
+    resource_id: str
+    quantity: int
 
-#  ---------------- Allocation ----------------
 class AllocationReasonLabel(str, Enum):
     SHARING_WITH_FAMILY = "sharing_with_family"
     SHARING_WITH_OTHER = "sharing_with_other"
@@ -26,31 +24,32 @@ class AllocationReasonLabel(str, Enum):
 
 class Allocate(ActionBase):
     action_type: Literal["allocate"]
-    # target_agent_ids: List[str]  # List of target agent IDs
     allocation_reason_label: AllocationReasonLabel
-    allocation_plan: Dict[str, int]  # Amount to allocate
+    allocation_plan: Dict[str, int]
 
 class PreAllocate(ActionBase):
     action_type: Literal["preallocate"]
-    # target_agent_ids: List[str]  # List of target agent IDs
     preallocation_reason_label: AllocationReasonLabel
-    preallocation_plan: Dict[str, int]  # Amount to allocate 
+    preallocation_plan: Dict[str, int]
 
-#  ---------------- Score ----------------
+# ✅ 修改后的 Score 模型
 class Score(ActionBase):
     action_type: Literal["score"]
     target_agent_id: str
     score: int
-    score_reason: str
+    # 'score_reason' 已被移除，请使用继承的 'reason' 字段
 
-#  ---------------- Reflect ----------------
 class Reflect(ActionBase):
     action_type: Literal["reflect"]
-    causal_reasoning: str
-    reflection_on_action: str
-    future_inspiration: str
+    causal_reasoning: Optional[str] = None
+    reflection_on_action: Optional[str] = None
+    future_inspiration: Optional[str] = None
+    expectancy_updates: Optional[Dict[str, float]] = None
+    value_updates: Optional[Dict[str, float]] = None
+    strategy_to_try: Optional[str] = None
+    goal_alignment: Optional[str] = None
+    notes: Optional[str] = None
 
-#  ---------------- Fight ----------------
 class FightReasonLabel(str, Enum):
     RETALIATE_AGAINST_ATTACK = "retaliate_against_attack"
     RETALIATE_AGAINST_ROB = "retaliate_against_rob"
@@ -61,35 +60,23 @@ class Fight(ActionBase):
     target_agent_id: str
     fight_reason_label: FightReasonLabel
 
-#  ---------------- Rob ----------------
-class RobReasonLabel(str, Enum):
-    RETALIATE_AGAINST_ATTACK = "retaliate_against_attack"
-    RETALIATE_AGAINST_ROB = "retaliate_against_rob"
-    PUNISH_UNFAIR_SHARING = "punish_for_unfair_sharing"
-
 class Rob(ActionBase):
     action_type: Literal["rob"]
-    resource_type: Literal["plant", "meat"]
-    quantity: int
-    target_agent_id: str 
-    rob_reason_label: RobReasonLabel
+    target_agent_id: str = Field(..., description="The ID of the agent to rob.")
+    quantity: int = Field(..., description="The amount of HP to attempt to steal.")
 
-#  ---------------- Hunt ----------------
 class Hunt(ActionBase):
     action_type: Literal["hunt"]
-    prey_id: str
+    prey_id: Optional[str] = None
 
-#  ---------------- Reproduce ----------------
 class Reproduce(ActionBase):
     action_type: Literal["reproduce"]
 
-#  ---------------- Communicate ----------------
 class Communicate(ActionBase):
     action_type: Literal["communicate"]
-    target_agent_ids: List[str]  # List of target agent IDs
+    target_agent_ids: List[str]
     message: str
 
-#  ---------------- Team Formation ----------------
 class Invite(ActionBase):
     action_type: Literal["invite"]
     target_agent_ids: List[str]
@@ -99,98 +86,50 @@ class RespondToInvite(ActionBase):
     invitation_id: str
     accept: bool
 
-#  ---------------- Do Nothing ----------------
 class DoNothing(ActionBase):
     action_type: Literal["do_nothing"]
 
-# Define the discriminated union with the discriminator set in the base class
+# ====== 新动作定义 ======
+class Plan(ActionBase):
+    action_type: Literal["plan"]
+
+class GatherFood(ActionBase):
+    action_type: Literal["gatherFood"]
+
+class ShareFood(ActionBase):
+    action_type: Literal["shareFood"]
+    target_agent_id: str
+    amount: int
+
+class Rest(ActionBase):
+    action_type: Literal["rest"]
+
+class FormAlliance(ActionBase):
+    action_type: Literal["formAlliance"]
+    target_agent_id: str
+
+class ExploitResource(ActionBase):
+    action_type: Literal["exploitResource"]
+
+# 主 Action 模型
 class Action(RootModel):
-    """Union type for all possible actions."""
-    root: Union[Collect, Allocate, Fight, Rob, Hunt, Reproduce, Communicate, Invite, RespondToInvite, DoNothing, Score, Reflect, PreAllocate] = Field(..., discriminator="action_type")
+    """
+    A root model that can represent any possible action in the simulation.
+    The `discriminator` field automatically selects the correct Pydantic model
+    based on the 'action_type' value in the input data.
+    """
+    root: Union[
+        Collect, Allocate, Fight, Rob, Hunt, Reproduce, Communicate, Invite,
+        RespondToInvite, DoNothing, Score, Reflect, PreAllocate,
+        Plan, GatherFood, ShareFood, Rest, FormAlliance, ExploitResource
+    ] = Field(..., discriminator="action_type")
 
-    def dict(self, *args, **kwargs):
-        """Convert the action to a dictionary."""
-        if isinstance(self.root, dict):
-            return self.root
-        return self.root.model_dump(*args, **kwargs)
+    def __getattr__(self, item):
+        """Allow direct access to the root model's attributes."""
+        return getattr(self.root, item)
 
-    @classmethod
-    def validate(cls, v):
-        """Validate the action."""
-        if isinstance(v, dict):
-            action_type = v.get("action_type")
-            if action_type == "collect":
-                return cls(root=Collect(**v))
-            elif action_type == "allocate":
-                return cls(root=Allocate(**v))
-            elif action_type == "preallocate":
-                return cls(root=PreAllocate(**v))
-            elif action_type == "fight":
-                return cls(root=Fight(**v))
-            elif action_type == "rob":
-                return cls(root=Rob(**v))
-            elif action_type == "hunt":
-                return cls(root=Hunt(**v))
-            elif action_type == "reproduce":
-                return cls(root=Reproduce(**v))
-            elif action_type == "communicate":
-                return cls(root=Communicate(**v))
-            elif action_type == "invite":
-                return cls(root=Invite(**v))
-            elif action_type == "respond_to_invite":
-                return cls(root=RespondToInvite(**v))
-            elif action_type == "score":
-                return cls(root=Score(**v))
-            elif action_type == "reflect":
-                return cls(root=Reflect(**v))
-            elif action_type == "do_nothing":
-                return cls(root=DoNothing(**v))
-            else:
-                raise ValueError(f"Invalid action type: {action_type}")
-        return v
-
-    @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> "Action":
-        """Create an Action instance from a dictionary."""
-        if not isinstance(data, dict):
-            raise ValueError("Input must be a dictionary")
-        
-        # If the action is nested under an 'action' key, extract it
-        if "action" in data:
-            data = data["action"]
-        
-        action_type = data.get("action_type")
-        if not action_type:
-            raise ValueError("Missing action_type field")
-        
-        try:
-            if action_type == "collect":
-                return cls(root=Collect(**data))
-            elif action_type == "allocate":
-                return cls(root=Allocate(**data))
-            elif action_type == "preallocate":
-                return cls(root=PreAllocate(**data))
-            elif action_type == "fight":
-                return cls(root=Fight(**data))
-            elif action_type == "rob":
-                return cls(root=Rob(**data))
-            elif action_type == "hunt":
-                return cls(root=Hunt(**data))
-            elif action_type == "reproduce":
-                return cls(root=Reproduce(**data))
-            elif action_type == "communicate":
-                return cls(root=Communicate(**data))
-            elif action_type == "invite":
-                return cls(root=Invite(**data))
-            elif action_type == "respond_to_invite":
-                return cls(root=RespondToInvite(**data))
-            elif action_type == "score":
-                return cls(root=Score(**data))
-            elif action_type == "reflect":
-                return cls(root=Reflect(**data))
-            elif action_type == "do_nothing":
-                return cls(root=DoNothing(**data))
-            else:
-                raise ValueError(f"Invalid action type: {action_type}")
-        except Exception as e:
-            raise ValueError(f"Error creating {action_type} action: {str(e)}")
+    def model_dump(self, *args, **kwargs):
+        """Ensure model_dump is called on the root model."""
+        if isinstance(self.root, BaseModel):
+            return self.root.model_dump(*args, **kwargs)
+        return self.root

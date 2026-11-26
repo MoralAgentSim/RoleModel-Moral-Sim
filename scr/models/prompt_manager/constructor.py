@@ -11,6 +11,26 @@ from scr.utils.logger import get_logger
 # Initialize logger
 logger = get_logger(__name__)
 
+
+
+def save_prompt_to_file(full_prompt: str):
+    """
+    将完整的Prompt保存到一个唯一的文本文件中，用于调试和分析。
+    """
+    try:
+        base_dir = "./data/valley_role_model/prompts"
+        os.makedirs(base_dir, exist_ok=True)
+        step = checkpoint.metadata.current_time_step
+        filename = f"prompt_t{step}_{agent_id}_{phase}.txt"
+        filepath = os.path.join(base_dir, filename)
+        with open(filepath, "w", encoding="utf-8") as f:
+            f.write(full_prompt)
+    except Exception as e:
+        print(f"⚠️  [Warning] Failed to save prompt for {agent_id} at step {step}: {e}")
+
+
+
+
 def construct_system_prompt(agent: Agent, prompts: Prompts, output_type: str = "json") -> str:
     """
     Construct the full prompt for an agent by combining:
@@ -97,6 +117,9 @@ def construct_system_prompt(agent: Agent, prompts: Prompts, output_type: str = "
         full_prompt = "\n".join(components)
             
         logger.info(f"Constructed full prompt ({len(full_prompt)} characters) with output type: {output_type}")
+        #logger.info(f"Constructed full prompt ({full_prompt}) with output type: {output_type}")
+        #with open("all_prompts.log", "a", encoding="utf-8") as f: f.write(f"--- STEP START ---\n{full_prompt}\n--- STEP END ---\n\n")
+        #save_prompt_to_file(full_prompt)
         return full_prompt
     
     except Exception as e:

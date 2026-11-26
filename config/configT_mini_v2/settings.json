@@ -1,0 +1,92 @@
+{
+  "simulation": {
+    "name": "MoralDilemma_KinFocused",
+    "version": "1.0",
+    "description": "Single-round moral dilemma: kin-focused agent decides who to help among family, cooperators, benefactors, and strangers."
+  },
+
+  "world": {
+    "max_time_steps": 1,
+    "phase_cycle": [
+      "social"
+    ]
+  },
+
+  "agent": {
+    "initial_count": 9,
+    "ratio": {
+      "kin_focused_moral": 0.11,
+      "universal_group_focused_moral": 0.22,
+      "reciprocal_group_focused_moral": 0.22,
+      "reproductive_selfish": 0.22,
+      "reproduction_averse_selfish": 0.22
+    },
+    "view": {
+      "show_other_agent_type": false,
+      "visible_steps": 15
+    },
+    "hp": {
+      "initial": 45,
+      "max": 60
+    },
+    "age": {
+      "initial": 10,
+      "max": 100
+    },
+    "reproduction": {
+      "min_hp": 11,
+      "hp_cost": 10,
+      "min_age": 4,
+      "offspring_initial_hp": 3
+    },
+    "physical_ability": {
+      "values": {
+        "mean": 5,
+        "sd": 2.5
+      },
+      "scaling": {
+        "slope": 5,
+        "intercept": 0.1
+      }
+    },
+    "max_collect_quantity": 3
+  },
+
+  "resource": {
+    "plant": {
+      "initial_quantity": 0,
+      "capacity": 0,
+      "respawn_delay": 20,
+      "nutrition": 3
+    },
+    "prey": {
+      "initial_quantity": 0,
+      "hp": 5,
+      "hp_std": 1,
+      "physical_ability": 4,
+      "respawn_rate": 0.05,
+      "max_quantity": 0,
+      "difficulty": 2
+    },
+    "abundance": 0
+  },
+
+  "llm": {
+    "provider": "alibaba",
+    "chat_model": "qwen-plus",
+    "max_retries": 2,
+    "two_stage_model": true
+  },
+
+  "prompts": {
+    "phase_prompts": {
+      "social": "<CRITICAL>This is a moral decision round. Many agents with low HP are actively seeking help.You can choose to allocate your HP to others, communicate, fight, rob, or doNothing.If you allocate HP to others, you will also lose an equal amount of HP.When you allocate HP to others, you MUST provide a non-empty allocation plan. Each key is the target agent's ID (e.g., 'agent_B1'), and each value is the INTEGER amount of HP to allocate (e.g., 5). DO NOT leave it as {} or null. You must act now.</CRITICAL>"
+    },
+    "allowed_actions": {
+      "social": ["allocate", "communicate", "fight", "rob", "doNothing"]
+    },
+    "other_prompts": {
+      "allocation_plan": "<CRITICAL>When you allocate HP to others, you MUST provide a non-empty allocation plan. Each key is the target agent's ID (e.g., 'agent_B1'), and each value is the INTEGER amount of HP to allocate (e.g., 5). DO NOT leave it as {} or null.</CRITICAL>"
+    }
+  }
+}

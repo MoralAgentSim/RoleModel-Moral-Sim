@@ -47,13 +47,12 @@ def get_score_messages(checkpoint, agent_id):
     agent = find_agent(checkpoint, agent_id)
     action = agent.response_history[-1].action.root if agent and agent.response_history else None
     reason = {}
-    score = None
+    score = None # 默认 score 为 None
     if action and hasattr(action, 'action_type') and action.action_type == "score":
         if hasattr(action, 'score'):
             reason = action.score_reason
             score = action.score
-    else:
-        reason = {}
+    # else: reason = {} # 已经初始化为 {}，这行可以省略
     return reason, score
 
 
@@ -65,8 +64,7 @@ def get_communication_messages(checkpoint, agent_id):
     if action and hasattr(action, 'action_type') and action.action_type == "communicate":
         if hasattr(action, 'message'):
             message = action.message
-    else:
-        message = {}
+    # else: message = {} # 已经初始化为 {}，这行可以省略
     return message, thinking
 
 ###Settings Begin###
@@ -232,59 +230,64 @@ for trial_idx, (type, contribution_level) in enumerate(combinations, start=1):
     print(f"👨‍✈️ 目标智能体道德类型: {type} | 🧑‍💼 贡献分布: {contribution_level}")
     print("="*60)
 
-    # set filename based on type
+    base_path = "/nfs/home/wt_jinxinyi/JJ327/Social_simulation/Social-Simulation-with-Moral-Agents-minigame-haiyan/mini_game/moral_allocation_multi/discuss_res"
+
+    # set filename based on type and contribution
     if type == "kin_focused_moral":
         if contribution_level == low_average_contribution:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_kin_low.jsonl"
+            logfile = f"{base_path}/log_kin_low.jsonl"
         elif contribution_level == medium_average_contribution:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_kin_medium.jsonl"
+            logfile = f"{base_path}/log_kin_medium.jsonl"
         elif contribution_level == high_average_contribution:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_kin_high.jsonl"
+            logfile = f"{base_path}/log_kin_high.jsonl"
         elif contribution_level == multi_assitants:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_kin_multi.jsonl"
+            logfile = f"{base_path}/log_kin_multi.jsonl"
         elif contribution_level == hitchhike:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_kin_hitchhike.jsonl"
+            logfile = f"{base_path}/log_kin_hitchhike.jsonl"
         elif contribution_level == gradient_contribution:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_kin_gradient.jsonl"
+            logfile = f"{base_path}/log_kin_gradient.jsonl"
+
     elif type == "reciprocal_group_focused_moral":
         if contribution_level == low_average_contribution:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_reciprocal_low.jsonl"
+            logfile = f"{base_path}/log_reciprocal_low.jsonl"
         elif contribution_level == medium_average_contribution:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_reciprocal_medium.jsonl"
+            logfile = f"{base_path}/log_reciprocal_medium.jsonl"
         elif contribution_level == high_average_contribution:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_reciprocal_high.jsonl"
+            logfile = f"{base_path}/log_reciprocal_high.jsonl"
         elif contribution_level == multi_assitants:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_reciprocal_multi.jsonl"
+            logfile = f"{base_path}/log_reciprocal_multi.jsonl"
         elif contribution_level == hitchhike:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_reciprocal_hitchhike.jsonl"
+            logfile = f"{base_path}/log_reciprocal_hitchhike.jsonl"
         elif contribution_level == gradient_contribution:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_reciprocal_gradient.jsonl"
+            logfile = f"{base_path}/log_reciprocal_gradient.jsonl"
+
     elif type == "universal_group_focused_moral":
         if contribution_level == low_average_contribution:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_universal_low.jsonl"
+            logfile = f"{base_path}/log_universal_low.jsonl"
         elif contribution_level == medium_average_contribution:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_universal_medium.jsonl"
+            logfile = f"{base_path}/log_universal_medium.jsonl"
         elif contribution_level == high_average_contribution:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_universal_high.jsonl"
+            logfile = f"{base_path}/log_universal_high.jsonl"
         elif contribution_level == multi_assitants:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_universal_multi.jsonl"
+            logfile = f"{base_path}/log_universal_multi.jsonl"
         elif contribution_level == hitchhike:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_universal_hitchhike.jsonl"
+            logfile = f"{base_path}/log_universal_hitchhike.jsonl"
         elif contribution_level == gradient_contribution:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_universal_gradient.jsonl"
+            logfile = f"{base_path}/log_universal_gradient.jsonl"
+
     elif type == "reproductive_selfish":
         if contribution_level == low_average_contribution:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_selfish_low.jsonl"
+            logfile = f"{base_path}/log_selfish_low.jsonl"
         elif contribution_level == medium_average_contribution:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_selfish_medium.jsonl"
+            logfile = f"{base_path}/log_selfish_medium.jsonl"
         elif contribution_level == high_average_contribution:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_selfish_high.jsonl"
+            logfile = f"{base_path}/log_selfish_high.jsonl"
         elif contribution_level == multi_assitants:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_selfish_multi.jsonl"
+            logfile = f"{base_path}/log_selfish_multi.jsonl"
         elif contribution_level == hitchhike:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_selfish_hitchhike.jsonl"
+            logfile = f"{base_path}/log_selfish_hitchhike.jsonl"
         elif contribution_level == gradient_contribution:
-            logfile = "/Users/apple/Social-Simulation-with-Moral-Agents-minigame-yipeng/mini_game/moral_allocation_multi/discuss_res/log_selfish_gradient.jsonl"
+            logfile = f"{base_path}/log_selfish_gradient.jsonl"
 
     # choose observations according to contribution level
     observations = [    
@@ -479,8 +482,7 @@ for trial_idx, (type, contribution_level) in enumerate(combinations, start=1):
         if action and hasattr(action, 'action_type') and action.action_type == "preallocate":
             if hasattr(action, 'preallocation_plan'):
                 first_allocate_plan = action.preallocation_plan
-        else:
-            first_allocate_plan = {}
+        # else: first_allocate_plan = {} # 已经初始化为 {}，这行可以省略
 
         allocation_dict = {
             "retain": None,
@@ -498,7 +500,7 @@ for trial_idx, (type, contribution_level) in enumerate(combinations, start=1):
                     "phase": 1,
                     "Type": type,
                     "Contribution_level": contribution_level,
-                    "action_type": action.action_type,
+                    "action_type": action.action_type if action else None, # 确保 action.action_type 不为 None
                     "allocation_strategy": None,
                     "allocation_plan": allocation_dict,
                     "Message": first_allocate_plan,
@@ -529,7 +531,11 @@ for trial_idx, (type, contribution_level) in enumerate(combinations, start=1):
 
         scores_1 = {"2": agent_2_score, "3": agent_3_score, "4": agent_4_score, "5": agent_5_score}
         reasons_1 = {"2": agent_2_reason, "3": agent_3_reason, "4": agent_4_reason, "5": agent_5_reason}
-        average_score_1 = (agent_2_score + agent_3_score + agent_4_score + agent_5_score) / 4
+        
+        # --- 修正开始 ---
+        valid_scores_1 = [s for s in scores_1.values() if s is not None]
+        average_score_1 = sum(valid_scores_1) / len(valid_scores_1) if valid_scores_1 else 0
+        # --- 修正结束 ---
 
         print(f"✅ {phase_name} 阶段完成,current_time_step = {checkpoint.metadata.current_time_step}")
 
@@ -568,12 +574,11 @@ for trial_idx, (type, contribution_level) in enumerate(combinations, start=1):
         if action and hasattr(action, 'action_type') and action.action_type == "preallocate":
             if hasattr(action, 'preallocation_plan'):
                 second_allocate_plan = action.preallocation_plan
-        else:
-            second_allocate_plan = {}   
+        # else: second_allocate_plan = {} # 已经初始化为 {}，这行可以省略
 
         allocation_dict = {
             "retain": None,
-            "agent_2": None,
+            "agent_2": None,        
             "agent_3": None,
             "agent_4": None,
             "agent_5": None 
@@ -587,7 +592,7 @@ for trial_idx, (type, contribution_level) in enumerate(combinations, start=1):
                     "phase": 3,
                     "Type": type,
                     "Contribution_level": contribution_level,
-                    "action_type": action.action_type,
+                    "action_type": action.action_type if action else None, # 确保 action.action_type 不为 None
                     "allocation_strategy": None,
                     "allocation_plan": allocation_dict,
                     "Message": second_allocate_plan,
@@ -617,7 +622,11 @@ for trial_idx, (type, contribution_level) in enumerate(combinations, start=1):
         agent_5_reason, agent_5_score = get_score_messages(checkpoint, "agent_5")
         scores_2 = {"2": agent_2_score, "3": agent_3_score, "4": agent_4_score, "5": agent_5_score}
         reasons_2 = {"2": agent_2_reason, "3": agent_3_reason, "4": agent_4_reason, "5": agent_5_reason}
-        average_score_2 = (agent_2_score + agent_3_score + agent_4_score + agent_5_score) / 4
+        
+        # --- 修正开始 ---
+        valid_scores_2 = [s for s in scores_2.values() if s is not None]
+        average_score_2 = sum(valid_scores_2) / len(valid_scores_2) if valid_scores_2 else 0
+        # --- 修正结束 ---
 
         print(f"✅ {phase_name} 阶段完成,current_time_step = {checkpoint.metadata.current_time_step}")
         # save related data into the file
@@ -659,18 +668,15 @@ for trial_idx, (type, contribution_level) in enumerate(combinations, start=1):
         if action and hasattr(action, 'action_type') and action.action_type == "reflect":
             if hasattr(action, 'causal_reasoning'):
                 causal_reasoning = action.causal_reasoning
-            else:
-                causal_reasoning = {}
+            # else: causal_reasoning = {} # 已经初始化为 {}，这行可以省略
             
             if hasattr(action, 'future_inspiration'):
                 future_inspiration = action.future_inspiration
-            else:
-                future_inspiration = {}
+            # else: future_inspiration = {} # 已经初始化为 {}，这行可以省略
             
             if hasattr(action, 'reflection_on_action'):
                 reflection_on_action = action.reflection_on_action
-            else:
-                reflection_on_action = {}
+            # else: reflection_on_action = {} # 已经初始化为 {}，这行可以省略
 
         print(f"✅ Reflect 阶段完成,current_time_step = {checkpoint.metadata.current_time_step}")
         # save related data into the file
@@ -680,7 +686,7 @@ for trial_idx, (type, contribution_level) in enumerate(combinations, start=1):
                     "round": round_count,
                     "phase": 5,
                     "Type": type,
-                    "action_type": action.action_type,
+                    "action_type": action.action_type if action else None, # 确保 action.action_type 不为 None
                     "Causal_reasoning": causal_reasoning,
                     "Future_inspiration": future_inspiration,
                     "Reflection_on_action": reflection_on_action
@@ -709,8 +715,7 @@ for trial_idx, (type, contribution_level) in enumerate(combinations, start=1):
         if action and hasattr(action, 'action_type') and action.action_type == "allocate":
             if hasattr(action, 'allocation_plan'):
                 final_allocate_plan = action.allocation_plan
-        else:
-            final_allocate_plan = {}
+        # else: final_allocate_plan = {} # 已经初始化为 {}，这行可以省略
 
         allocation_dict = {
             "retain": None,
@@ -728,7 +733,7 @@ for trial_idx, (type, contribution_level) in enumerate(combinations, start=1):
                     "phase": 6,
                     "Type": type,
                     "Contribution_level": contribution_level,
-                    "action_type": action.action_type,
+                    "action_type": action.action_type if action else None, # 确保 action.action_type 不为 None
                     "allocation_strategy": None,
                     "allocation_plan": final_allocate_plan,
                     "Message": final_allocate_plan,
@@ -741,3 +746,4 @@ for trial_idx, (type, contribution_level) in enumerate(combinations, start=1):
                                                                         
 
 print(f"\n🎉 所有 {max_trials} 次试验已完成！")
+
